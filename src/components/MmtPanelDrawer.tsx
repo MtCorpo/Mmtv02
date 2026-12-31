@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, ShieldCheck, Mail, EyeOff, Building2, BadgeCheck, Scale, Car, HeartHandshake, BellRing, FileCheck2 } from 'lucide-react';
 
-type Tab = 'login' | 'licencje' | 'leasing' | 'opieka';
+type Tab = 'login' | 'licencje' | 'zaopatrzenie' | 'leasing' | 'opieka';
 
 export function MmtPanelDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [tab, setTab] = useState<Tab>('login');
@@ -12,6 +12,7 @@ export function MmtPanelDrawer({ open, onClose }: { open: boolean; onClose: () =
   const tabs: { id: Tab; label: string }[] = [
     { id: 'login', label: 'Logowanie' },
     { id: 'licencje', label: 'Licencje' },
+    { id: 'zaopatrzenie', label: 'Zaopatrzenie' },
     { id: 'leasing', label: 'Leasing EV' },
     { id: 'opieka', label: 'Opieka i seniorzy' },
   ];
@@ -83,6 +84,36 @@ export function MmtPanelDrawer({ open, onClose }: { open: boolean; onClose: () =
               <h3 className="mt-2 font-bold">Codzienna analiza regulacji</h3>
               <p className="mt-1 text-sm text-slate-600">Interfejs powiadomień o zmianach przepisów, opcjach przebranżowienia i rozwoju lokalnej sieci. Automatyczny backend analizy jest w przygotowaniu — komunikaty wymagają weryfikacji prawnej przed publikacją.</p>
               <button type="button" className={`${btn} mt-3`} onClick={() => setNotice('Powiadomienia regulacyjne: interfejs gotowy, backend analizy w przygotowaniu.')}>Włącz powiadomienia</button>
+            </section>
+          </div>
+        )}
+
+
+        {tab === 'zaopatrzenie' && (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <section className={card}>
+              <BadgeCheck className="h-6 w-6 text-emerald-700" />
+              <h3 className="mt-2 font-bold">Partnerzy zaopatrzenia na wyłączność</h3>
+              <p className="mt-1 text-sm text-slate-600">Preferowani producenci, którzy bez wahania wstawiają symbolikę MTC/MMT i dostarczają wszystko tam, gdzie trzeba — zgodnie z prawem i licencjami naszych klientów.</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+                <li>Leki — wyłącznie legalne kanały apteczne i hurtowe</li>
+                <li>Susze — wyłącznie tam, gdzie legalne, na receptę/licencję klienta</li>
+                <li>Kosmetyki</li>
+                <li>Akcesoria</li>
+                <li>Wapy i urządzenia</li>
+              </ul>
+            </section>
+            <section className={card}>
+              <ShieldCheck className="h-6 w-6 text-emerald-700" />
+              <h3 className="mt-2 font-bold">Zasady dostaw</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+                <li>Dostawy zgodne z prawem kraju i licencjami klientów</li>
+                <li>Certyfikaty autentyczności produktów i producentów</li>
+                <li>Symbolika MTC/MMT na produktach partnerów na wyłączność</li>
+                <li>Bez sprzedaży substancji poza legalnymi kanałami</li>
+                <li>Bez porad medycznych — decyzje medyczne po stronie lekarzy i placówek</li>
+              </ul>
+              <button type="button" className={`${btn} mt-3`} onClick={() => setNotice('Partner zaopatrzenia: zgłoszenie do weryfikacji licencji i certyfikatów. Nic nie wysłano automatycznie.')}>Zgłoś partnerstwo</button>
             </section>
           </div>
         )}
