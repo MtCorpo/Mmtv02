@@ -361,8 +361,8 @@ export const CityScene: React.FC<CitySceneProps> = ({
 
     const skylineUrl =
       city.theme === 'metropolis'
-        ? '/src/assets/images/nyc_digital_skyline_1798724686518.jpg'
-        : '/src/assets/images/olkusz_rynek_panorama_1798725326460.jpg';
+        ? `${import.meta.env.BASE_URL}../src/assets/images/nyc_digital_skyline_1798724686518.jpg`
+        : `${import.meta.env.BASE_URL}../src/assets/images/olkusz_rynek_panorama_1798725326460.jpg`;
     const skylineTex = texLoader.load(skylineUrl, (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -370,7 +370,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
     loadedDigitalTextures.push(skylineTex);
 
     const rynekBoardTex = texLoader.load(
-      '/src/assets/images/rynek_cafe_billboard_1798725326366.jpg',
+      `${import.meta.env.BASE_URL}../src/assets/images/rynek_cafe_billboard_1798725326366.jpg`,
       (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -379,7 +379,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
     loadedDigitalTextures.push(rynekBoardTex);
 
     const billboardArtTex = texLoader.load(
-      '/src/assets/images/digital_billboard_art_1798724686811.jpg',
+      `${import.meta.env.BASE_URL}../src/assets/images/digital_billboard_art_1798724686811.jpg`,
       (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());

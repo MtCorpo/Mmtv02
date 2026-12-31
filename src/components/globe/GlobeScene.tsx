@@ -204,7 +204,7 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
 
     // Earth Globe with realistic generated texture
     const texLoader = new THREE.TextureLoader();
-    const earthTex = texLoader.load('/src/assets/images/earth_globe_digital_1798724685943.jpg', (t) => {
+    const earthTex = texLoader.load(`${import.meta.env.BASE_URL}../src/assets/images/earth_globe_digital_1798724685943.jpg`, (t) => {
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     });

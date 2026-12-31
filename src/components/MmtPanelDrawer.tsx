@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, ShieldCheck, Mail, EyeOff, Building2, BadgeCheck, Scale, Car, HeartHandshake, BellRing, FileCheck2 } from 'lucide-react';
 
-type Tab = 'login' | 'licencje' | 'zaopatrzenie' | 'leasing' | 'opieka' | 'rekrutacja' | 'wizyty' | 'compliance';
+type Tab = 'login' | 'licencje' | 'zaopatrzenie' | 'leasing' | 'opieka' | 'rekrutacja' | 'wizyty' | 'compliance' | 'ziomek';
 
 export function MmtPanelDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [tab, setTab] = useState<Tab>('login');
@@ -21,6 +21,7 @@ export function MmtPanelDrawer({ open, onClose }: { open: boolean; onClose: () =
     { id: 'rekrutacja', label: 'Rekrutacja medyków' },
     { id: 'wizyty', label: 'Wizyty prywatne' },
     { id: 'compliance', label: 'Compliance marketplace' },
+    { id: 'ziomek', label: 'Ziomek AI doradca' },
   ];
   const card = 'rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm';
   const input = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-600';
@@ -258,6 +259,27 @@ export function MmtPanelDrawer({ open, onClose }: { open: boolean; onClose: () =
               <h3 className="mt-2 font-bold">Produkty zakazane do wysyłki</h3>
               <p className="mt-1 text-sm text-slate-600">Zostają wyłącznie do podglądu edukacyjno-informacyjnego — bez możliwości zakupu i wysyłki. Bez porad medycznych; decyzje medyczne po stronie lekarzy i placówek.</p>
               <button type="button" className={`${btn} mt-3`} onClick={() => setNotice('Compliance aktywne w interfejsie: blokada niezgodnych usług i przesyłek, zakazane produkty tylko do podglądu edukacyjnego.')}>Status compliance</button>
+            </section>
+          </div>
+        )}
+
+        {tab === 'ziomek' && (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <section className={card}>
+              <Scale className="h-6 w-6 text-emerald-700" />
+              <h3 className="mt-2 font-bold">Ziomek — AI doradca handlowo-prawny MTC</h3>
+              <p className="mt-1 text-sm text-slate-600">Zna najlepiej system MTC/MMT i działa we wszystkich językach, bez limitu rozmów w ramach platformy: licencje, przetargi, leasing, zaopatrzenie, compliance i obsługa partnerów.</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+                <li>Wsparcie handlowe: oferty, licencje, cyfrowe przetargi, negocjacje</li>
+                <li>Wsparcie prawne informacyjne: regulacje, certyfikaty, codzienna analiza przepisów</li>
+                <li>Wielojęzyczna obsługa klientów i partnerów w 192 krajach</li>
+              </ul>
+            </section>
+            <section className={card}>
+              <ShieldCheck className="h-6 w-6 text-emerald-700" />
+              <h3 className="mt-2 font-bold">Granice doradztwa</h3>
+              <p className="mt-1 text-sm text-slate-600">Ziomek jest asystentem AI, nie prawnikiem ani lekarzem. Porady prawne mają charakter wsparcia informacyjnego; sprawy wymagające uprawnień eskalujemy do prawnika, a medyczne do lekarzy i placówek. Bez zbierania danych medycznych.</p>
+              <button type="button" className={`${btn} mt-3`} onClick={() => setNotice('Ziomek AI doradca handlowo-prawny MTC: wsparcie informacyjne we wszystkich językach, eskalacja do prawnika w sprawach wymagających uprawnień.')}>Porozmawiaj z Ziomkiem</button>
             </section>
           </div>
         )}
