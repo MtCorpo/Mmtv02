@@ -1,0 +1,6 @@
+{
+  "name": "GigMiasto",
+  "description": "Praca w cyfrowym świecie — krótkie zlecenia tymczasowe, noclegi i transport w interaktywnym mieście 3D z tłumaczeniem na żywo.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
