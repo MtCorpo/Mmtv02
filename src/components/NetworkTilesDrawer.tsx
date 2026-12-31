@@ -19,21 +19,21 @@ function Tile({
 }) {
   const open = openTile === id;
   return (
-    <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90">
+    <div className="rounded-2xl border border-emerald-100 bg-white/95">
       <button type="button" onClick={() => setOpenTile(open ? null : id)}
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left">
         <span>
           <span className="block text-sm font-semibold text-white">{title}</span>
-          <span className="block text-[11px] text-slate-400">{subtitle}</span>
+          <span className="block text-[11px] text-slate-600">{subtitle}</span>
         </span>
-        {open ? <ChevronUp className="h-4 w-4 text-cyan-400" /> : <ChevronDown className="h-4 w-4 text-cyan-400" />}
+        {open ? <ChevronUp className="h-4 w-4 text-emerald-700" /> : <ChevronDown className="h-4 w-4 text-emerald-700" />}
       </button>
-      {open && <div className="border-t border-slate-800 px-4 py-3">{children}</div>}
+      {open && <div className="border-t border-emerald-100 px-4 py-3">{children}</div>}
     </div>
   );
 }
 
-const searchBox = 'h-10 w-full rounded-xl border border-slate-700/80 bg-slate-900/90 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none';
+const searchBox = 'h-10 w-full rounded-xl border border-emerald-100 bg-white/95 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none';
 
 export function NetworkTilesDrawer({ open, onClose, onSelectCapital }: Props) {
   const [openTile, setOpenTile] = useState<TileId | null>(null);
@@ -74,17 +74,17 @@ export function NetworkTilesDrawer({ open, onClose, onSelectCapital }: Props) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center bg-slate-950/60 sm:items-center" role="dialog" aria-label="Sieć hubów i stolic">
-      <div className="max-h-[88dvh] w-[min(720px,96vw)] overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0b1424]/97 p-4 shadow-2xl">
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-white/95 sm:items-center" role="dialog" aria-label="Sieć hubów i stolic">
+      <div className="max-h-[88dvh] w-[min(720px,96vw)] overflow-y-auto rounded-2xl border border-emerald-100 bg-white/95 p-4 shadow-2xl">
         <div className="mb-3 flex items-center justify-between">
           <div>
             <div className="text-sm font-semibold text-white">Sieć MTC · {selected.country}</div>
-            <div className="text-[11px] text-slate-400">
+            <div className="text-[11px] text-slate-600">
               50 hubów · 150 lokali w każdym kraju · {WORLD_CAPITALS.length} stolic
             </div>
           </div>
           <button type="button" onClick={onClose} aria-label="Zamknij"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 text-slate-300 hover:text-white">
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 hover:text-white">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -93,7 +93,7 @@ export function NetworkTilesDrawer({ open, onClose, onSelectCapital }: Props) {
           <Tile id="capitals" title={`192 stolice`} subtitle="Wyszukiwarka krajów i stolic — wybierz kraj sieci"
             openTile={openTile} setOpenTile={setOpenTile}>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
               <input value={capitalQuery} onChange={(e) => setCapitalQuery(e.target.value)}
                 placeholder="Szukaj kraju lub stolicy..." className={searchBox} />
             </div>
@@ -104,33 +104,33 @@ export function NetworkTilesDrawer({ open, onClose, onSelectCapital }: Props) {
                   className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
                     c.code === selected.code
                       ? 'border-cyan-400/70 bg-cyan-500/15 text-white'
-                      : 'border-slate-700/70 bg-slate-900/90 text-slate-300 hover:border-cyan-400/50'
+                      : 'border-emerald-100 bg-white/95 text-slate-700 hover:border-cyan-400/50'
                   }`}>
-                  <Globe2 className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
+                  <Globe2 className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
                   <span className="min-w-0 truncate">{c.capital} · {c.country}</span>
                   <span className="ml-auto shrink-0 font-mono text-[10px] text-slate-500">50/150</span>
                 </button>
               ))}
-              {capitals.length === 0 && <p className="py-2 text-xs text-slate-400">Brak wyników.</p>}
+              {capitals.length === 0 && <p className="py-2 text-xs text-slate-600">Brak wyników.</p>}
             </div>
           </Tile>
 
           <Tile id="hubs" title={`50 hubów · ${selected.country}`} subtitle="Wyszukiwarka hubów sieci w wybranym kraju"
             openTile={openTile} setOpenTile={setOpenTile}>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
               <input value={hubQuery} onChange={(e) => setHubQuery(e.target.value)}
                 placeholder="Szukaj huba..." className={searchBox} />
             </div>
             <div className="mt-2 grid max-h-56 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-2">
               {visibleHubs.map((h) => (
-                <div key={h.id} className="flex items-center gap-2 rounded-xl border border-slate-700/70 bg-slate-900/90 px-3 py-2 text-xs text-slate-300">
+                <div key={h.id} className="flex items-center gap-2 rounded-xl border border-emerald-100 bg-white/95 px-3 py-2 text-xs text-slate-700">
                   <Warehouse className="h-3.5 w-3.5 shrink-0 text-amber-400" />
                   <span className="truncate">{h.name}</span>
                   <span className="ml-auto shrink-0 font-mono text-[10px] text-slate-500">{h.id}</span>
                 </div>
               ))}
-              {visibleHubs.length === 0 && <p className="py-2 text-xs text-slate-400">Brak hubów dla zapytania.</p>}
+              {visibleHubs.length === 0 && <p className="py-2 text-xs text-slate-600">Brak hubów dla zapytania.</p>}
             </div>
           </Tile>
 
@@ -138,7 +138,7 @@ export function NetworkTilesDrawer({ open, onClose, onSelectCapital }: Props) {
             openTile={openTile} setOpenTile={setOpenTile}>
             <div className="grid max-h-56 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-3">
               {hubs.flatMap((h) => h.locales).slice(0, 90).map((l) => (
-                <div key={l.id} className="flex items-center gap-2 rounded-xl border border-slate-700/70 bg-slate-900/90 px-3 py-2 text-xs text-slate-300">
+                <div key={l.id} className="flex items-center gap-2 rounded-xl border border-emerald-100 bg-white/95 px-3 py-2 text-xs text-slate-700">
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                   <span className="truncate">{l.name}</span>
                 </div>

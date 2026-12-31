@@ -96,44 +96,44 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
           {icon}
           <span>
             <span className="block text-sm font-semibold text-white">{title}</span>
-            <span className="block text-[11px] text-slate-400">{subtitle}</span>
+            <span className="block text-[11px] text-slate-600">{subtitle}</span>
           </span>
         </span>
-        {isOpen ? <ChevronUp className="h-4 w-4 text-cyan-400" /> : <ChevronDown className="h-4 w-4 text-cyan-400" />}
+        {isOpen ? <ChevronUp className="h-4 w-4 text-emerald-700" /> : <ChevronDown className="h-4 w-4 text-emerald-700" />}
       </button>
     );
   };
 
   const tileWrap = (id: TileId, title: string, subtitle: string, icon: React.ReactNode, children: React.ReactNode) => (
-    <div key={id} className="overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900/90">
+    <div key={id} className="overflow-hidden rounded-2xl border border-emerald-100 bg-white/95">
       {tileHeader(id, title, subtitle, icon)}
-      {openTile === id && <div className="border-t border-slate-800 px-4 py-3">{children}</div>}
+      {openTile === id && <div className="border-t border-emerald-100 px-4 py-3">{children}</div>}
     </div>
   );
 
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center bg-slate-950/60 sm:items-center" role="dialog" aria-label="Marketplace awatara">
-      <div className="custom-scroll max-h-[88dvh] w-[min(760px,96vw)] overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0b1424]/97 p-4 shadow-2xl">
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-white/95 sm:items-center" role="dialog" aria-label="Marketplace awatara">
+      <div className="custom-scroll max-h-[88dvh] w-[min(760px,96vw)] overflow-y-auto rounded-2xl border border-emerald-100 bg-white/95 p-4 shadow-2xl">
         <div className="mb-3 flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2 text-sm font-semibold text-white">
-              <ShoppingBag className="h-4 w-4 text-cyan-400" /> Marketplace awatara
+              <ShoppingBag className="h-4 w-4 text-emerald-700" /> Marketplace awatara
             </div>
-            <div className="text-[11px] text-slate-400">
+            <div className="text-[11px] text-slate-600">
               Ubrania, przybory i fanty dla Twojego awatara · ceny demo, bez prawdziwej płatności
             </div>
           </div>
           <button type="button" onClick={onClose} aria-label="Zamknij"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 text-slate-300 hover:text-white">
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 hover:text-white">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="relative mb-3">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
           <input value={query} onChange={(e) => setQuery(e.target.value)}
             placeholder="Szukaj ubrań, przyborów, fantów..."
-            className="h-10 w-full rounded-xl border border-slate-700/80 bg-slate-900/90 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none" />
+            className="h-10 w-full rounded-xl border border-emerald-100 bg-white/95 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none" />
         </div>
 
         <div className="flex flex-col gap-2.5">
@@ -142,38 +142,38 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
               cat.id,
               `${cat.label} · ${visibleItems(cat.id).length}`,
               cat.hint,
-              <Shirt className="h-4 w-4 shrink-0 text-cyan-400" />,
+              <Shirt className="h-4 w-4 shrink-0 text-emerald-700" />,
               visibleItems(cat.id).length === 0 ? (
-                <p className="py-2 text-xs text-slate-400">Brak produktów dla zapytania.</p>
+                <p className="py-2 text-xs text-slate-600">Brak produktów dla zapytania.</p>
               ) : (
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                   {visibleItems(cat.id).map((item) => {
                     const isEquipped = equipped.includes(item.id);
                     return (
                       <article key={item.id}
-                        className="overflow-hidden rounded-xl border border-slate-700/70 bg-slate-950/60 transition-colors hover:border-cyan-400/60">
+                        className="overflow-hidden rounded-xl border border-emerald-100 bg-white/95 transition-colors hover:border-cyan-400/60">
                         <div className="relative">
                           <ItemImage item={item} />
                           {item.tag && (
-                            <span className="absolute left-2 top-2 rounded-full border border-cyan-400/50 bg-slate-950/80 px-2 py-0.5 text-[10px] font-semibold text-cyan-300">
+                            <span className="absolute left-2 top-2 rounded-full border border-cyan-400/50 bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
                               {item.tag}
                             </span>
                           )}
                           {item.capColor && (
-                            <span className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full border border-slate-600 bg-slate-950/85 py-0.5 pl-1 pr-2 text-[10px] font-semibold text-slate-200">
+                            <span className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full border border-emerald-100 bg-white/95 py-0.5 pl-1 pr-2 text-[10px] font-semibold text-slate-800">
                               <span className="h-3.5 w-3.5 rounded-full border border-slate-500" style={{ backgroundColor: item.capColor }} />
                               logo przód/tył
                             </span>
                           )}
                           {isEquipped && (
-                            <span className="absolute right-2 top-2 flex items-center gap-1 rounded-full border border-emerald-400/50 bg-slate-950/80 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                            <span className="absolute right-2 top-2 flex items-center gap-1 rounded-full border border-emerald-400/50 bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                               <Check className="h-3 w-3" /> Założone
                             </span>
                           )}
                         </div>
                         <div className="p-2.5">
                           <h3 className="min-h-8 text-xs font-semibold leading-tight text-white">{item.name}</h3>
-                          {item.spec && <p className="mt-1 text-[10px] leading-snug text-slate-400">{item.spec}</p>}
+                          {item.spec && <p className="mt-1 text-[10px] leading-snug text-slate-600">{item.spec}</p>}
                           <div className="mt-1 font-mono text-sm font-bold text-amber-400">{item.pricePln} zł</div>
                           <div className="mt-2 flex gap-1.5">
                             <button type="button" onClick={() => addToCart(item.id)}
@@ -184,7 +184,7 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
                               className={`h-8 rounded-lg border px-2 text-[11px] font-semibold transition-colors ${
                                 isEquipped
                                   ? 'border-emerald-400/60 text-emerald-300'
-                                  : 'border-slate-700 text-slate-300 hover:border-cyan-400/60 hover:text-white'
+                                  : 'border-emerald-100 text-slate-700 hover:border-cyan-400/60 hover:text-white'
                               }`}>
                               {isEquipped ? 'Zdejmij' : 'Załóż'}
                             </button>
@@ -204,7 +204,7 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
             'Podgląd wyposażenia awatara',
             <Sparkles className="h-4 w-4 shrink-0 text-amber-400" />,
             equipped.length === 0 ? (
-              <p className="py-2 text-xs text-slate-400">
+              <p className="py-2 text-xs text-slate-600">
                 Nic jeszcze nie założono — wybierz produkt i kliknij „Załóż”.
               </p>
             ) : (
@@ -227,35 +227,35 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
             'cart',
             `Koszyk · ${cartCount} szt. · ${cartTotal} zł`,
             'Zamówienie demo — bez prawdziwej płatności',
-            <ShoppingBag className="h-4 w-4 shrink-0 text-cyan-400" />,
+            <ShoppingBag className="h-4 w-4 shrink-0 text-emerald-700" />,
             ordered ? (
               <p className="py-2 text-sm text-emerald-300">
                 Dziękujemy! Zamówienie demo przyjęte. Jak będziemy w strefie naborów pracowniczych, na pewno się odezwiemy.
               </p>
             ) : cartEntries.length === 0 ? (
-              <p className="py-2 text-xs text-slate-400">Koszyk jest pusty.</p>
+              <p className="py-2 text-xs text-slate-600">Koszyk jest pusty.</p>
             ) : (
               <div>
                 <ul className="flex flex-col gap-1.5">
                   {cartEntries.map(({ item, qty }) => (
                     <li key={item.id}
-                      className="flex items-center gap-2 rounded-xl border border-slate-700/70 bg-slate-950/60 px-3 py-2 text-xs text-slate-200">
+                      className="flex items-center gap-2 rounded-xl border border-emerald-100 bg-white/95 px-3 py-2 text-xs text-slate-800">
                       <span className="text-base" aria-hidden>{item.emoji}</span>
                       <span className="min-w-0 flex-1 truncate">{item.name}</span>
                       <span className="flex items-center gap-1">
                         <button type="button" aria-label="Mniej" onClick={() => setQty(item.id, qty - 1)}
-                          className="flex h-6 w-6 items-center justify-center rounded-md border border-slate-700 hover:border-cyan-400/60">
+                          className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-100 hover:border-cyan-400/60">
                           <Minus className="h-3 w-3" />
                         </button>
                         <span className="w-6 text-center font-mono">{qty}</span>
                         <button type="button" aria-label="Więcej" onClick={() => setQty(item.id, qty + 1)}
-                          className="flex h-6 w-6 items-center justify-center rounded-md border border-slate-700 hover:border-cyan-400/60">
+                          className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-100 hover:border-cyan-400/60">
                           <Plus className="h-3 w-3" />
                         </button>
                       </span>
                       <span className="w-16 text-right font-mono font-semibold text-amber-400">{qty * item.pricePln} zł</span>
                       <button type="button" aria-label="Usuń" onClick={() => setQty(item.id, 0)}
-                        className="text-slate-400 hover:text-red-400">
+                        className="text-slate-600 hover:text-red-400">
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </li>

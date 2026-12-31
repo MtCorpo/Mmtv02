@@ -56,17 +56,17 @@ export const OfferDetailDrawer: React.FC<OfferDetailDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-md rounded-2xl border border-slate-700/80 bg-[#0d1628]/96 p-5 shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:mx-0 sm:w-[390px]"
+      className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-md rounded-2xl border border-emerald-100 bg-white/95 p-5 shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:mx-0 sm:w-[390px]"
       role="dialog"
       aria-label="Szczegóły ogłoszenia"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-cyan-400">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-700">
             <CategoryIcon className="h-3.5 w-3.5 shrink-0" />
             <span>{categoryLabel}</span>
             <span className="text-slate-600" aria-hidden="true">·</span>
-            <span className="text-slate-400 uppercase">{listing.authorLang}</span>
+            <span className="text-slate-600 uppercase">{listing.authorLang}</span>
           </div>
           <h2 className="mt-1.5 text-lg font-semibold leading-snug text-white">
             {listing.title}
@@ -76,33 +76,33 @@ export const OfferDetailDrawer: React.FC<OfferDetailDrawerProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Zamknij szczegóły"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-700/70 text-slate-300 transition-colors hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 transition-colors hover:bg-white/95 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       {/* Price & Key metadata */}
-      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 border-y border-slate-800 py-3">
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3 border-y border-emerald-100 py-3">
         <div>
           <span className="font-mono text-2xl font-semibold text-amber-400 tabular-nums">
             {listing.price} {listing.currency}
           </span>
-          <span className="ml-2 text-xs text-slate-400">bez pośredników</span>
+          <span className="ml-2 text-xs text-slate-600">bez pośredników</span>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-slate-300">
-          <Users className="h-3.5 w-3.5 text-slate-400" />
+        <div className="flex items-center gap-1.5 text-xs text-slate-700">
+          <Users className="h-3.5 w-3.5 text-slate-600" />
           <span className="font-mono tabular-nums">{listing.applicantsCount}</span>
           <span>zgłoszeń</span>
         </div>
       </div>
 
-      <p className="mt-3.5 text-sm leading-relaxed text-slate-300">{listing.description}</p>
+      <p className="mt-3.5 text-sm leading-relaxed text-slate-700">{listing.description}</p>
 
-      <div className="mt-4 space-y-2 text-xs text-slate-400">
+      <div className="mt-4 space-y-2 text-xs text-slate-600">
         <div className="flex items-center gap-2">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
-          <span className="text-slate-200">{listing.cityName}, {listing.street}</span>
+          <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
+          <span className="text-slate-800">{listing.cityName}, {listing.street}</span>
           <span aria-hidden="true">·</span>
           <span className="font-mono tabular-nums">{listing.distanceKm.toFixed(1)} km</span>
         </div>
@@ -110,7 +110,7 @@ export const OfferDetailDrawer: React.FC<OfferDetailDrawerProps> = ({
           <Clock className="h-3.5 w-3.5 shrink-0 text-amber-400" />
           <span>{listing.durationLabel}</span>
           <span aria-hidden="true">·</span>
-          <span>Autor: <strong className="font-medium text-slate-200">{listing.authorName}</strong></span>
+          <span>Autor: <strong className="font-medium text-slate-800">{listing.authorName}</strong></span>
         </div>
       </div>
 
@@ -135,13 +135,13 @@ export const OfferDetailDrawer: React.FC<OfferDetailDrawerProps> = ({
             onClick={() => onOpenChat(listing)}
             className="flex h-11 items-center justify-center gap-2 rounded-xl border border-cyan-400/60 bg-cyan-500/15 px-3 text-xs font-semibold text-cyan-100 transition-colors hover:bg-cyan-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
-            <MessageSquare className="h-4 w-4 shrink-0 text-cyan-400" />
+            <MessageSquare className="h-4 w-4 shrink-0 text-emerald-700" />
             <span className="truncate">Napisz do autora</span>
           </button>
           <button
             type="button"
             onClick={() => onOpenVideo(listing)}
-            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/90 px-3 text-xs font-semibold text-slate-100 transition-colors hover:border-amber-400/60 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-emerald-100 bg-white/95 px-3 text-xs font-semibold text-slate-900 transition-colors hover:border-amber-400/60 hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <Video className="h-4 w-4 shrink-0 text-amber-400" />
             <span className="whitespace-nowrap">Wideo tłumacz</span>

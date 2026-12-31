@@ -33,17 +33,17 @@ input[type="range"].radius-slider::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #06b6d4;
+  background: #059669;
   border: 2px solid #e0f2fe;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(6, 182, 212, 0.45);
+  box-shadow: 0 2px 8px rgba(5,150,105,.45);
 }
 
 input[type="range"].radius-slider::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #06b6d4;
+  background: #059669;
   border: 2px solid #e0f2fe;
   cursor: pointer;
 }
@@ -81,7 +81,7 @@ button {
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid rgba(34, 211, 238, 0.75);
+  outline: 2px solid rgba(5,150,105,.8);
   outline-offset: 2px;
 }
 img {
@@ -89,17 +89,6 @@ img {
   -webkit-user-drag: none;
 }
 ::selection {
-  background: rgba(6, 182, 212, 0.45);
+  background: rgba(5,150,105,.45);
   color: #f0fdff;
 }
-
-/* Opcja B MMT: jasny, przejrzysty interfejs medyczny */
-header, [class*="bg-[#09111f]"], [class*="bg-[#0b1424]"], [class*="bg-[#08101d]"] {
-  background-color: rgba(244,250,247,.96) !important; color:#0f172a !important;
-}
-[class*="bg-slate-900"], [class*="bg-slate-800"] { background-color:#ffffff !important; }
-[class*="border-slate-700"], [class*="border-slate-800"] { border-color:#cfe8da !important; }
-[class*="text-slate-100"], [class*="text-slate-200"], [class*="text-slate-300"], .text-white { color:#0f172a !important; }
-[class*="text-slate-400"], [class*="text-slate-500"] { color:#526173 !important; }
-[class*="text-cyan-300"], [class*="text-cyan-400"] { color:#047857 !important; }
-button:focus-visible, input:focus-visible, select:focus-visible { outline-color: rgba(5,150,105,.8); }

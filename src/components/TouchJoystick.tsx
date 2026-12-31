@@ -70,8 +70,8 @@ export const TouchJoystick: React.FC<TouchJoystickProps> = ({ onMove }) => {
         onPointerCancel={reset}
         className={`relative flex h-28 w-28 touch-none items-center justify-center rounded-full border-2 transition-colors ${
           active
-            ? 'border-cyan-400 bg-[#0b1829]/92 shadow-[0_0_24px_rgba(6,182,212,0.35)]'
-            : 'border-slate-600/80 bg-[#0b1424]/88 shadow-xl'
+            ? 'border-cyan-400 bg-white/95 shadow-[0_0_24px_rgba(6,182,212,0.35)]'
+            : 'border-emerald-100 bg-white/95 shadow-xl'
         }`}
       >
         {/* Crosshair guide lines */}
@@ -90,7 +90,7 @@ export const TouchJoystick: React.FC<TouchJoystickProps> = ({ onMove }) => {
           }`}
         />
       </div>
-      <span className="rounded-md bg-[#0b1424]/85 px-2 py-0.5 text-[10px] font-medium text-slate-300">
+      <span className="rounded-md bg-white/95 px-2 py-0.5 text-[10px] font-medium text-slate-700">
         Steruj palcem
       </span>
     </div>

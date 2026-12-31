@@ -258,12 +258,12 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
       aria-modal="true"
       aria-label="Komunikator z tłumaczeniem na żywo"
     >
-      <div className="flex h-[90vh] max-h-[760px] w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-700 bg-[#0c1424] shadow-2xl">
+      <div className="flex h-[90vh] max-h-[760px] w-full max-w-4xl overflow-hidden rounded-2xl border border-emerald-100 bg-white/95 shadow-2xl">
         {/* Conversation list sidebar */}
-        <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-[#09111f] md:flex">
-          <div className="border-b border-slate-800 px-4 py-3.5">
+        <aside className="hidden w-64 shrink-0 flex-col border-r border-emerald-100 bg-white/95 md:flex">
+          <div className="border-b border-emerald-100 px-4 py-3.5">
             <h2 className="text-sm font-semibold text-white">Tłumaczenie Live</h2>
-            <p className="mt-0.5 text-[11px] text-slate-400">Wybierz rozmówcę</p>
+            <p className="mt-0.5 text-[11px] text-slate-600">Wybierz rozmówcę</p>
           </div>
           <div className="flex-1 overflow-y-auto custom-scroll p-2">
             {people.map((p) => {
@@ -276,7 +276,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                   className={`mb-1 flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors ${
                     active
                       ? 'bg-cyan-500/15 text-white ring-1 ring-cyan-500/40'
-                      : 'text-slate-300 hover:bg-slate-800/70'
+                      : 'text-slate-700 hover:bg-white/95'
                   }`}
                 >
                   <div
@@ -288,9 +288,9 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
                       <span className="truncate text-xs font-semibold">{p.name}</span>
-                      <span className="font-mono text-[10px] uppercase text-cyan-400">{p.language}</span>
+                      <span className="font-mono text-[10px] uppercase text-emerald-700">{p.language}</span>
                     </div>
-                    <p className="truncate text-[11px] text-slate-400">{p.cityName}</p>
+                    <p className="truncate text-[11px] text-slate-600">{p.cityName}</p>
                   </div>
                 </button>
               );
@@ -301,7 +301,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
         {/* Main Chat / Video Stage */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Header */}
-          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 px-4 py-3">
             <div className="flex min-w-0 items-center gap-3">
               <div
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white"
@@ -311,10 +311,10 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
               </div>
               <div className="min-w-0">
                 <div className="truncate text-sm font-semibold text-white">{peer.name}</div>
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                <div className="flex items-center gap-1.5 text-[11px] text-slate-600">
                   <span>{peer.cityName}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono uppercase text-cyan-400">
+                  <span className="font-mono uppercase text-emerald-700">
                     {myLanguage} → {targetLang === myLanguage ? (myLanguage === 'pl' ? 'en' : 'pl') : targetLang}
                   </span>
                 </div>
@@ -326,7 +326,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                 aria-label="Twój język"
                 value={myLanguage}
                 onChange={(e) => onChangeMyLanguage(e.target.value as LanguageCode)}
-                className="h-9 rounded-lg border border-slate-700 bg-slate-900 px-2.5 text-xs font-medium text-slate-100 focus:border-cyan-400 focus:outline-none"
+                className="h-9 rounded-lg border border-emerald-100 bg-white/95 px-2.5 text-xs font-medium text-slate-900 focus:border-cyan-400 focus:outline-none"
               >
                 {SUPPORTED_LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code}>
@@ -335,12 +335,12 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                 ))}
               </select>
 
-              <div className="flex rounded-lg bg-slate-900 p-0.5">
+              <div className="flex rounded-lg bg-white/95 p-0.5">
                 <button
                   type="button"
                   onClick={() => setViewMode('chat')}
                   className={`flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors ${
-                    viewMode === 'chat' ? 'bg-cyan-500 text-slate-950' : 'text-slate-300 hover:text-white'
+                    viewMode === 'chat' ? 'bg-cyan-500 text-slate-950' : 'text-slate-700 hover:text-white'
                   }`}
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
@@ -350,7 +350,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                   type="button"
                   onClick={() => setViewMode('video')}
                   className={`flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors ${
-                    viewMode === 'video' ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'
+                    viewMode === 'video' ? 'bg-amber-500 text-slate-950' : 'text-slate-700 hover:text-white'
                   }`}
                 >
                   <Video className="h-3.5 w-3.5" />
@@ -362,7 +362,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Zamknij komunikator"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 hover:bg-white/95 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -375,7 +375,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
               {/* Two participant avatar/video stage matching demo frames 00:19-00:20 */}
               <div className="grid flex-1 grid-cols-2 items-center gap-4">
                 {/* You */}
-                <div className="relative flex h-full max-h-[340px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-cyan-500/30 bg-[#0b1526] p-4">
+                <div className="relative flex h-full max-h-[340px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-cyan-500/30 bg-white/95 p-4">
                   {camEnabled ? (
                     <video
                       ref={videoRef}
@@ -395,7 +395,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                 </div>
 
                 {/* Peer */}
-                <div className="relative flex h-full max-h-[340px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-amber-500/30 bg-[#0b1526] p-4">
+                <div className="relative flex h-full max-h-[340px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-amber-500/30 bg-white/95 p-4">
                   <div
                     className="flex h-24 w-24 items-center justify-center rounded-2xl text-3xl font-bold text-white shadow-lg sm:h-28 sm:w-28"
                     style={{ backgroundColor: peer.shirtColor }}
@@ -403,7 +403,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                     {peer.name.slice(0, 2).toUpperCase()}
                   </div>
                   <p className="mt-3 text-sm font-semibold text-white">{peer.name}</p>
-                  <p className="text-xs text-slate-400">{peer.cityName}</p>
+                  <p className="text-xs text-slate-600">{peer.cityName}</p>
                   <div className="absolute bottom-3 left-3 rounded-lg bg-black/70 px-2.5 py-1 text-xs font-medium text-amber-300">
                     {peer.name} · {peer.language.toUpperCase()}
                   </div>
@@ -411,14 +411,14 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
               </div>
 
               {/* Live Translated Subtitle Box */}
-              <div className="mx-auto my-4 w-full max-w-xl rounded-2xl border border-slate-700/80 bg-[#09111f]/95 p-4 shadow-xl">
-                <div className="flex items-center justify-between text-[11px] font-medium text-cyan-400">
+              <div className="mx-auto my-4 w-full max-w-xl rounded-2xl border border-emerald-100 bg-white/95 p-4 shadow-xl">
+                <div className="flex items-center justify-between text-[11px] font-medium text-emerald-700">
                   <span>Napisy na żywo</span>
                   <span className="font-mono">
                     {activeSubtitle.from} → {activeSubtitle.to}
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-slate-300">{activeSubtitle.original}</p>
+                <p className="mt-2 text-sm text-slate-700">{activeSubtitle.original}</p>
                 <div className="mt-2 flex items-center gap-2 text-base font-semibold text-white">
                   <ArrowRight className="h-4 w-4 shrink-0 text-amber-400" />
                   <span>{activeSubtitle.translated}</span>
@@ -426,7 +426,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                     type="button"
                     aria-label="Odsłuchaj tłumaczenie"
                     onClick={() => speakText(activeSubtitle.translated, targetLang)}
-                    className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 text-slate-300 hover:text-cyan-400"
+                    className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 hover:text-emerald-700"
                   >
                     <Volume2 className="h-4 w-4" />
                   </button>
@@ -449,8 +449,8 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                     listening
                       ? 'bg-cyan-500 text-slate-950'
                       : micMuted
-                        ? 'bg-slate-800 text-slate-400'
-                        : 'border border-slate-700 bg-slate-800 text-white hover:bg-slate-700'
+                        ? 'bg-white/95 text-slate-600'
+                        : 'border border-emerald-100 bg-white/95 text-white hover:bg-emerald-50'
                   }`}
                 >
                   {listening ? <Mic className="h-4 w-4" /> : <MicOff className="h-4 w-4" />}
@@ -463,7 +463,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                   className={`flex h-11 items-center gap-2 rounded-xl px-4 text-xs font-semibold transition-colors ${
                     camEnabled
                       ? 'bg-emerald-500 text-slate-950'
-                      : 'border border-slate-700 bg-slate-800 text-white hover:bg-slate-700'
+                      : 'border border-emerald-100 bg-white/95 text-white hover:bg-emerald-50'
                   }`}
                 >
                   {camEnabled ? <Video className="h-4 w-4" /> : <VideoOff className="h-4 w-4" />}
@@ -485,10 +485,10 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
               {roomMessages.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center py-12 text-center">
                   <MessageSquare className="h-8 w-8 text-slate-600" />
-                  <p className="mt-2 text-sm font-medium text-slate-300">
+                  <p className="mt-2 text-sm font-medium text-slate-700">
                     Rozpocznij rozmowę z {peer.name}
                   </p>
-                  <p className="mt-1 max-w-xs text-xs text-slate-400">
+                  <p className="mt-1 max-w-xs text-xs text-slate-600">
                     Każda wiadomość zostanie automatycznie przetłumaczona na język rozmówcy ({peer.language.toUpperCase()}).
                   </p>
                 </div>
@@ -501,11 +501,11 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                         className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm ${
                           isMe
                             ? 'bg-cyan-500/20 text-white ring-1 ring-cyan-500/35'
-                            : 'bg-slate-800/90 text-slate-100 ring-1 ring-slate-700'
+                            : 'bg-white/95 text-slate-900 ring-1 ring-slate-700'
                         }`}
                       >
-                        <div className="mb-1 flex items-center justify-between gap-3 text-[11px] text-slate-400">
-                          <span className="font-medium text-slate-200">{msg.senderName}</span>
+                        <div className="mb-1 flex items-center justify-between gap-3 text-[11px] text-slate-600">
+                          <span className="font-medium text-slate-800">{msg.senderName}</span>
                           <span className="font-mono uppercase">
                             {msg.sourceLang}
                             {msg.targetLang ? ` → ${msg.targetLang}` : ''}
@@ -519,7 +519,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
                               type="button"
                               aria-label="Odtwórz tłumaczenie"
                               onClick={() => speakText(msg.translatedText!, msg.targetLang || myLanguage)}
-                              className="shrink-0 rounded p-1 text-slate-300 hover:bg-white/10 hover:text-white"
+                              className="shrink-0 rounded p-1 text-slate-700 hover:bg-white/10 hover:text-white"
                             >
                               <Volume2 className="h-3.5 w-3.5" />
                             </button>
@@ -542,7 +542,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
           )}
 
           {/* Message composer (works in both Chat and Video mode!) */}
-          <form onSubmit={handleFormSubmit} className="flex items-center gap-2 border-t border-slate-800 bg-[#09111f] p-3">
+          <form onSubmit={handleFormSubmit} className="flex items-center gap-2 border-t border-emerald-100 bg-white/95 p-3">
             <button
               type="button"
               onClick={handleToggleVoice}
@@ -550,7 +550,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                 listening
                   ? 'bg-rose-500 text-white'
-                  : 'border border-slate-700 bg-slate-800 text-slate-200 hover:border-cyan-400'
+                  : 'border border-emerald-100 bg-white/95 text-slate-800 hover:border-cyan-400'
               }`}
             >
               {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
@@ -561,7 +561,7 @@ export const LiveTranslatorChat: React.FC<LiveTranslatorChatProps> = ({
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder={`Napisz po ${myLanguage.toUpperCase()} — przetłumaczymy na ${targetLang.toUpperCase()}...`}
-              className="h-10 min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="h-10 min-w-0 flex-1 rounded-xl border border-emerald-100 bg-white/95 px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
             />
 
             <button

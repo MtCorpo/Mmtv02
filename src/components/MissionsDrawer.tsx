@@ -45,25 +45,25 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-white/95 p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label="Misje, punkty i podróże po świecie"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0b1424] shadow-2xl"
+        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-emerald-100 bg-white/95 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-emerald-100 px-5 py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
               <Trophy className="h-6 w-6" />
             </div>
             <div>
               <h2 className="text-base font-bold text-white">Misje i Podróże</h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Poziom {level} · {completedCount}/{MISSIONS.length} ukończonych misji
               </p>
             </div>
@@ -72,21 +72,21 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Zamknij"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 hover:bg-white/95 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Player Stats Strip */}
-        <div className="grid grid-cols-3 gap-3 border-b border-slate-800 bg-[#08101d] px-5 py-3.5">
+        <div className="grid grid-cols-3 gap-3 border-b border-emerald-100 bg-white/95 px-5 py-3.5">
           <div>
-            <div className="text-[11px] font-medium text-slate-400">Punkty</div>
+            <div className="text-[11px] font-medium text-slate-600">Punkty</div>
             <div className="mt-0.5 flex items-center gap-1.5 font-mono text-lg font-bold text-amber-400 tabular-nums">
               <Star className="h-4 w-4 fill-amber-400" />
               {progress.points}
             </div>
-            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/95">
               <div
                 className="h-full rounded-full bg-amber-400 transition-all duration-300"
                 style={{ width: `${pct}%` }}
@@ -98,12 +98,12 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
           </div>
 
           <div>
-            <div className="text-[11px] font-medium text-slate-400">Energia / Życie</div>
+            <div className="text-[11px] font-medium text-slate-600">Energia / Życie</div>
             <div className="mt-0.5 flex items-center gap-1.5 font-mono text-lg font-bold text-emerald-400 tabular-nums">
               <Zap className="h-4 w-4 fill-emerald-400" />
               {Math.round(progress.energy)}%
             </div>
-            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/95">
               <div
                 className="h-full rounded-full bg-emerald-400 transition-all duration-300"
                 style={{ width: `${Math.round(progress.energy)}%` }}
@@ -115,11 +115,11 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
           </div>
 
           <div>
-            <div className="text-[11px] font-medium text-slate-400">Zebrane gwiazdy</div>
-            <div className="mt-0.5 font-mono text-lg font-bold text-cyan-400 tabular-nums">
+            <div className="text-[11px] font-medium text-slate-600">Zebrane gwiazdy</div>
+            <div className="mt-0.5 font-mono text-lg font-bold text-emerald-700 tabular-nums">
               {progress.coinsCollected}
             </div>
-            <div className="mt-2 text-[11px] text-slate-400">
+            <div className="mt-2 text-[11px] text-slate-600">
               Odwiedzone miasta:{' '}
               <span className="font-mono font-semibold text-white">
                 {progress.visitedCities.length}/{CITIES.length}
@@ -133,8 +133,8 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
           {/* Quick World Travel */}
           <section>
             <div className="mb-2.5 flex items-center justify-between">
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-300">
-                <Plane className="h-3.5 w-3.5 text-cyan-400" />
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-700">
+                <Plane className="h-3.5 w-3.5 text-emerald-700" />
                 <span>Szybka podróż po świecie</span>
               </h3>
               <button
@@ -143,7 +143,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                   onClose();
                   onOpenGlobe();
                 }}
-                className="flex items-center gap-1 text-xs font-medium text-cyan-400 hover:text-cyan-300"
+                className="flex items-center gap-1 text-xs font-medium text-emerald-700 hover:text-emerald-700"
               >
                 <Globe2 className="h-3.5 w-3.5" />
                 <span>Widok Globu 3D</span>
@@ -164,17 +164,17 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                     className={`flex flex-col items-start rounded-xl border p-2.5 text-left transition-colors ${
                       isCurrent
                         ? 'border-cyan-400 bg-cyan-500/15'
-                        : 'border-slate-700/80 bg-slate-900/70 hover:border-slate-500'
+                        : 'border-emerald-100 bg-white/95 hover:border-slate-500'
                     }`}
                   >
                     <div className="flex w-full items-center justify-between">
-                      <MapPin className={`h-3.5 w-3.5 ${isCurrent ? 'text-cyan-300' : 'text-slate-400'}`} />
+                      <MapPin className={`h-3.5 w-3.5 ${isCurrent ? 'text-emerald-700' : 'text-slate-600'}`} />
                       {visited && (
                         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                       )}
                     </div>
                     <div className="mt-1.5 text-xs font-semibold text-white">{c.name}</div>
-                    <div className="text-[10px] text-slate-400">{c.country}</div>
+                    <div className="text-[10px] text-slate-600">{c.country}</div>
                   </button>
                 );
               })}
@@ -183,7 +183,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
 
           {/* Missions List */}
           <section>
-            <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-slate-300">
+            <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-slate-700">
               Twoje misje
             </h3>
             <div className="space-y-2.5">
@@ -197,7 +197,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                     className={`flex flex-col gap-2 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between ${
                       done
                         ? 'border-emerald-500/40 bg-emerald-950/20'
-                        : 'border-slate-700/70 bg-slate-900/70'
+                        : 'border-emerald-100 bg-white/95'
                     }`}
                   >
                     <div className="min-w-0 flex-1">
@@ -214,9 +214,9 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                           +{m.rewardPts} pkt
                         </span>
                       </div>
-                      <p className="mt-0.5 pl-6 text-xs text-slate-400">{m.description}</p>
+                      <p className="mt-0.5 pl-6 text-xs text-slate-600">{m.description}</p>
                       <div className="mt-2 flex items-center gap-2 pl-6">
-                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/95">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${
                               done ? 'bg-emerald-400' : 'bg-cyan-400'
@@ -224,7 +224,7 @@ export const MissionsDrawer: React.FC<MissionsDrawerProps> = ({
                             style={{ width: `${barPct}%` }}
                           />
                         </div>
-                        <span className="font-mono text-[10px] text-slate-400 tabular-nums">
+                        <span className="font-mono text-[10px] text-slate-600 tabular-nums">
                           {current}/{m.target}
                         </span>
                       </div>

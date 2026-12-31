@@ -1995,15 +1995,15 @@ export const CityScene: React.FC<CitySceneProps> = ({
   }, [city.id, city.fogColor, city.theme]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#08101d] touch-none">
+    <div className="relative h-full w-full overflow-hidden bg-white/95 touch-none">
       <div ref={mountRef} className="absolute inset-0 h-full w-full" />
 
       {contextLost && (
-        <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#0b1220] p-6 text-center">
+        <div className="absolute inset-0 z-30 flex items-center justify-center bg-white/95 p-6 text-center">
           <div className="max-w-sm space-y-2">
-            <MapPin className="mx-auto h-8 w-8 text-cyan-400" />
+            <MapPin className="mx-auto h-8 w-8 text-emerald-700" />
             <p className="text-base font-semibold text-white">Widok 3D jest chwilowo niedostępny</p>
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-600">
               Możesz nadal przeglądać ogłoszenia, filtrować okolice i rozmawiać z tłumaczeniem na żywo.
             </p>
           </div>
@@ -2016,9 +2016,9 @@ export const CityScene: React.FC<CitySceneProps> = ({
           const isSelected = selectedListingId === item.id;
           const colorClass =
             item.category === 'zlecenia'
-              ? 'border-cyan-400/70 bg-[#0b1829]/92 text-cyan-50'
+              ? 'border-cyan-400/70 bg-white/95 text-cyan-50'
               : item.category === 'noclegi'
-                ? 'border-emerald-400/70 bg-[#0a201b]/92 text-emerald-50'
+                ? 'border-emerald-400/70 bg-white/95 text-emerald-50'
                 : 'border-amber-400/70 bg-[#23190a]/92 text-amber-50';
 
           const Icon =
@@ -2051,7 +2051,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
                 <div className="max-w-[145px] truncate text-[11px] font-semibold leading-tight">
                   {item.title}
                 </div>
-                <div className="font-mono text-[10px] text-slate-300 tabular-nums leading-tight">
+                <div className="font-mono text-[10px] text-slate-700 tabular-nums leading-tight">
                   {item.price} {item.currency} · {item.distanceKm.toFixed(1)} km
                 </div>
               </div>
@@ -2073,9 +2073,9 @@ export const CityScene: React.FC<CitySceneProps> = ({
               onSelectPerson(person);
             }}
             style={{ opacity: 0, left: 0, top: 0, willChange: 'transform, opacity' }}
-            className="absolute flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-xl border border-cyan-400/55 bg-[#0c1a2e]/95 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 shadow-lg touch-manipulation transition-colors hover:border-amber-400 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="absolute flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-xl border border-cyan-400/55 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-slate-900 shadow-lg touch-manipulation transition-colors hover:border-amber-400 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
-            <MessageSquare className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
+            <MessageSquare className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
             <span className="whitespace-nowrap">{person.name}</span>
             <span className="font-mono text-[10px] text-amber-300 uppercase">· Czat</span>
           </button>
@@ -2092,7 +2092,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
                 else remoteLabelRefs.current.delete(u.id);
               }}
               style={{ opacity: 0, left: 0, top: 0, willChange: 'transform, opacity' }}
-              className="pointer-events-none absolute flex items-center gap-1 rounded-full border border-emerald-400/60 bg-[#072019]/92 px-2 py-0.5 text-[10px] font-bold text-emerald-200 shadow-lg"
+              className="pointer-events-none absolute flex items-center gap-1 rounded-full border border-emerald-400/60 bg-white/95 px-2 py-0.5 text-[10px] font-bold text-emerald-200 shadow-lg"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               <span className="whitespace-nowrap">{u.name}</span>
@@ -2109,8 +2109,8 @@ export const CityScene: React.FC<CitySceneProps> = ({
 
       {/* Witcher 3 / Far Cry Tactical Top Compass Bar */}
       <div className="pointer-events-none absolute left-1/2 top-[224px] z-20 hidden w-[min(360px,78vw)] -translate-x-1/2 flex-col items-center gap-0.5 sm:flex md:top-[140px]">
-        <div className="relative h-6 w-full overflow-hidden rounded-full border border-slate-700/75 bg-[#09111f]/78 shadow-lg">
-          <div ref={compassLabelsRef} className="relative h-full w-full text-[10px] font-bold tracking-wider text-slate-300">
+        <div className="relative h-6 w-full overflow-hidden rounded-full border border-emerald-100 bg-white/95 shadow-lg">
+          <div ref={compassLabelsRef} className="relative h-full w-full text-[10px] font-bold tracking-wider text-slate-700">
             <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-amber-300">N</span>
             <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2">E</span>
             <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2">S</span>
@@ -2130,7 +2130,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
           />
           <div className="absolute left-1/2 top-0 h-1.5 w-0.5 -translate-x-1/2 bg-white" />
         </div>
-        <div className="flex items-center gap-2 rounded-md bg-[#09111f]/75 px-2 py-0.5 text-[10px] font-mono text-slate-300 tabular-nums">
+        <div className="flex items-center gap-2 rounded-md bg-white/95 px-2 py-0.5 text-[10px] font-mono text-slate-700 tabular-nums">
           <span ref={compassDegRef}>000°</span>
           <span>·</span>
           <span className="font-sans font-semibold text-amber-300">{ENGINE_PRESETS[engineStyle].questLabel}</span>
@@ -2145,7 +2145,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
         >
           <canvas ref={radarCanvasRef} width={116} height={116} className="h-full w-full" />
         </div>
-        <div className="flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-[#0b1424]/92 px-2 py-0.5 text-[9px] font-bold tracking-wide text-slate-200 shadow-lg">
+        <div className="flex items-center gap-1.5 rounded-full border border-emerald-100 bg-white/95 px-2 py-0.5 text-[9px] font-bold tracking-wide text-slate-800 shadow-lg">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           <span>ONLINE {1 + liveUsers.filter((u) => u.cityId === city.id).length}</span>
         </div>
