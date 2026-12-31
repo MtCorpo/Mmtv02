@@ -159,6 +159,12 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
                               {item.tag}
                             </span>
                           )}
+                          {item.capColor && (
+                            <span className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full border border-slate-600 bg-slate-950/85 py-0.5 pl-1 pr-2 text-[10px] font-semibold text-slate-200">
+                              <span className="h-3.5 w-3.5 rounded-full border border-slate-500" style={{ backgroundColor: item.capColor }} />
+                              logo przód/tył
+                            </span>
+                          )}
                           {isEquipped && (
                             <span className="absolute right-2 top-2 flex items-center gap-1 rounded-full border border-emerald-400/50 bg-slate-950/80 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                               <Check className="h-3 w-3" /> Założone
@@ -167,6 +173,7 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
                         </div>
                         <div className="p-2.5">
                           <h3 className="min-h-8 text-xs font-semibold leading-tight text-white">{item.name}</h3>
+                          {item.spec && <p className="mt-1 text-[10px] leading-snug text-slate-400">{item.spec}</p>}
                           <div className="mt-1 font-mono text-sm font-bold text-amber-400">{item.pricePln} zł</div>
                           <div className="mt-2 flex gap-1.5">
                             <button type="button" onClick={() => addToCart(item.id)}
