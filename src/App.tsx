@@ -41,6 +41,7 @@ import { CreateListingModal } from './components/CreateListingModal';
 import { PeopleDiscoveryPanel } from './components/PeopleDiscoveryPanel';
 import { LiveTranslatorChat } from './components/LiveTranslatorChat';
 import { MissionsDrawer } from './components/MissionsDrawer';
+import { NetworkTilesDrawer } from './components/NetworkTilesDrawer';
 import {
   getPlayerLevel,
   loadProgress,
@@ -99,6 +100,9 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [radiusKm, setRadiusKm] = useState(12);
   const [dockOpen, setDockOpen] = useState(true);
+  const [networkOpen, setNetworkOpen] = useState(false);
+  const [searchTileOpen, setSearchTileOpen] = useState(false);
+  const [offersTileOpen, setOffersTileOpen] = useState(false);
 
   const [listings, setListings] = useState<Listing[]>([]);
   const [people, setPeople] = useState<PersonProfile[]>([]);
@@ -1298,7 +1302,25 @@ export default function App() {
 
           {dockOpen && (
             <div className="w-full rounded-2xl border border-slate-700/80 bg-[#0b1424]/94 p-3.5 shadow-2xl sm:p-4">
+              {/* Chowane kafelki: wyszukiwarka / oferty / sieć 50 hubów, 150 lokali, 192 stolice */}
+              <div className="mb-3 grid grid-cols-3 gap-2">
+                <button type="button" onClick={() => setSearchTileOpen((v) => !v)}
+                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/90 px-2 text-xs font-semibold text-white hover:border-cyan-400/70">
+                  <Search className="h-4 w-4 text-cyan-400" /><span>Wyszukiwarka</span>
+                  {searchTileOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                </button>
+                <button type="button" onClick={() => setOffersTileOpen((v) => !v)}
+                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/90 px-2 text-xs font-semibold text-white hover:border-cyan-400/70">
+                  <Briefcase className="h-4 w-4 text-cyan-400" /><span>Oferty</span>
+                  {offersTileOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                </button>
+                <button type="button" onClick={() => setNetworkOpen(true)}
+                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/90 px-2 text-xs font-semibold text-white hover:border-cyan-400/70">
+                  <Globe2 className="h-4 w-4 text-cyan-400" /><span>50 hubów · 192</span>
+                </button>
+              </div>
               {/* Row 1: Search bar + Radius slider + Quick People/Szukam button */}
+              {searchTileOpen && (
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <div className="relative flex-1">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -1335,8 +1357,10 @@ export default function App() {
                   <span className="whitespace-nowrap">Szukam / Ludzie</span>
                 </button>
               </div>
+              )}
 
               {/* Row 2: Offers Carousel matching video */}
+              {offersTileOpen && (
               <div className="mt-3 border-t border-slate-800 pt-3">
                 <div className="mb-2 flex items-center justify-between text-[11px] font-medium text-slate-400">
                   <span>Ogłoszenia i oferty pracy · {currentCity.name}</span>
@@ -1420,6 +1444,7 @@ export default function App() {
                   </div>
                 )}
               </div>
+              )}
             </div>
           )}
         </div>
@@ -1489,6 +1514,8 @@ export default function App() {
         onJump={handleMissionJump}
         onOpenGlobe={() => setViewMode('globe')}
       />
+
+      <NetworkTilesDrawer open={networkOpen} onClose={() => setNetworkOpen(false)} />
 
       {/* Toast Notification */}
       {toast && (
