@@ -70,7 +70,7 @@ export const TouchJoystick: React.FC<TouchJoystickProps> = ({ onMove }) => {
         onPointerCancel={reset}
         className={`relative flex h-28 w-28 touch-none items-center justify-center rounded-full border-2 transition-colors ${
           active
-            ? 'border-cyan-400 bg-white/95 shadow-[0_0_24px_rgba(6,182,212,0.35)]'
+            ? 'border-emerald-400 bg-white/95 shadow-[0_0_24px_rgba(6,182,212,0.35)]'
             : 'border-emerald-100 bg-white/95 shadow-xl'
         }`}
       >
@@ -85,7 +85,7 @@ export const TouchJoystick: React.FC<TouchJoystickProps> = ({ onMove }) => {
           }}
           className={`pointer-events-none h-12 w-12 rounded-full border-2 shadow-lg transition-transform duration-75 ${
             active
-              ? 'border-cyan-200 bg-cyan-500'
+              ? 'border-emerald-200 bg-emerald-500'
               : 'border-slate-300/70 bg-slate-200/90'
           }`}
         />

@@ -2002,7 +2002,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-white/95 p-6 text-center">
           <div className="max-w-sm space-y-2">
             <MapPin className="mx-auto h-8 w-8 text-emerald-700" />
-            <p className="text-base font-semibold text-white">Widok 3D jest chwilowo niedostępny</p>
+            <p className="text-base font-semibold text-slate-900">Widok 3D jest chwilowo niedostępny</p>
             <p className="text-sm text-slate-600">
               Możesz nadal przeglądać ogłoszenia, filtrować okolice i rozmawiać z tłumaczeniem na żywo.
             </p>
@@ -2016,7 +2016,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
           const isSelected = selectedListingId === item.id;
           const colorClass =
             item.category === 'zlecenia'
-              ? 'border-cyan-400/70 bg-white/95 text-cyan-50'
+              ? 'border-emerald-400/70 bg-white/95 text-emerald-50'
               : item.category === 'noclegi'
                 ? 'border-emerald-400/70 bg-white/95 text-emerald-50'
                 : 'border-amber-400/70 bg-[#23190a]/92 text-amber-50';
@@ -2042,7 +2042,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
                 onSelectListing(item);
               }}
               style={{ opacity: 0, left: 0, top: 0, willChange: 'transform, opacity' }}
-              className={`group absolute flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border px-3 py-1.5 text-left shadow-lg touch-manipulation transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${colorClass} ${
+              className={`group absolute flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border px-3 py-1.5 text-left shadow-lg touch-manipulation transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${colorClass} ${
                 isSelected ? 'ring-2 ring-white/80' : 'hover:border-white/80'
               }`}
             >
@@ -2073,11 +2073,11 @@ export const CityScene: React.FC<CitySceneProps> = ({
               onSelectPerson(person);
             }}
             style={{ opacity: 0, left: 0, top: 0, willChange: 'transform, opacity' }}
-            className="absolute flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-xl border border-cyan-400/55 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-slate-900 shadow-lg touch-manipulation transition-colors hover:border-amber-400 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="absolute flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-xl border border-emerald-400/55 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-slate-900 shadow-lg touch-manipulation transition-colors hover:border-amber-400 hover:text-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <MessageSquare className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
             <span className="whitespace-nowrap">{person.name}</span>
-            <span className="font-mono text-[10px] text-amber-300 uppercase">· Czat</span>
+            <span className="font-mono text-[10px] text-amber-700 uppercase">· Czat</span>
           </button>
         ))}
 
@@ -2092,7 +2092,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
                 else remoteLabelRefs.current.delete(u.id);
               }}
               style={{ opacity: 0, left: 0, top: 0, willChange: 'transform, opacity' }}
-              className="pointer-events-none absolute flex items-center gap-1 rounded-full border border-emerald-400/60 bg-white/95 px-2 py-0.5 text-[10px] font-bold text-emerald-200 shadow-lg"
+              className="pointer-events-none absolute flex items-center gap-1 rounded-full border border-emerald-400/60 bg-white/95 px-2 py-0.5 text-[10px] font-bold text-emerald-800 shadow-lg"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               <span className="whitespace-nowrap">{u.name}</span>
@@ -2103,7 +2103,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
       {/* Subtle Far Cry / FPP center reticle dot */}
       {cameraView === 'fpp' && (
         <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-          <div className="h-1.5 w-1.5 rounded-full border border-slate-950 bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+          <div className="h-1.5 w-1.5 rounded-full border border-slate-950 bg-emerald-300 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
         </div>
       )}
 
@@ -2111,7 +2111,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
       <div className="pointer-events-none absolute left-1/2 top-[224px] z-20 hidden w-[min(360px,78vw)] -translate-x-1/2 flex-col items-center gap-0.5 sm:flex md:top-[140px]">
         <div className="relative h-6 w-full overflow-hidden rounded-full border border-emerald-100 bg-white/95 shadow-lg">
           <div ref={compassLabelsRef} className="relative h-full w-full text-[10px] font-bold tracking-wider text-slate-700">
-            <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-amber-300">N</span>
+            <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-amber-700">N</span>
             <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2">E</span>
             <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2">S</span>
             <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2">W</span>
@@ -2119,7 +2119,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
           {/* Rynek Fountain Marker */}
           <div
             ref={compassFountainRef}
-            className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400 shadow-[0_0_6px_rgba(34,211,238,0.9)]"
+            className="absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(34,211,238,0.9)]"
             style={{ opacity: 0 }}
           />
           {/* Active Quest / Contract Diamond */}
@@ -2133,7 +2133,7 @@ export const CityScene: React.FC<CitySceneProps> = ({
         <div className="flex items-center gap-2 rounded-md bg-white/95 px-2 py-0.5 text-[10px] font-mono text-slate-700 tabular-nums">
           <span ref={compassDegRef}>000°</span>
           <span>·</span>
-          <span className="font-sans font-semibold text-amber-300">{ENGINE_PRESETS[engineStyle].questLabel}</span>
+          <span className="font-sans font-semibold text-amber-700">{ENGINE_PRESETS[engineStyle].questLabel}</span>
         </div>
       </div>
 

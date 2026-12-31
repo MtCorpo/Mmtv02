@@ -68,7 +68,7 @@ export const OfferDetailDrawer: React.FC<OfferDetailDrawerProps> = ({
             <span className="text-slate-600" aria-hidden="true">·</span>
             <span className="text-slate-600 uppercase">{listing.authorLang}</span>
           </div>
-          <h2 className="mt-1.5 text-lg font-semibold leading-snug text-white">
+          <h2 className="mt-1.5 text-lg font-semibold leading-snug text-slate-900">
             {listing.title}
           </h2>
         </div>
@@ -76,7 +76,7 @@ export const OfferDetailDrawer: React.FC<OfferDetailDrawerProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Zamknij szczegóły"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 transition-colors hover:bg-white/95 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 transition-colors hover:bg-white/95 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           <X className="h-4 w-4" />
         </button>
@@ -119,10 +119,10 @@ export const OfferDetailDrawer: React.FC<OfferDetailDrawerProps> = ({
           type="button"
           disabled={accepting || listing.acceptedByMe}
           onClick={() => onAccept(listing)}
-          className={`flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+          className={`flex h-11 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
             listing.acceptedByMe
               ? 'border border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-              : 'bg-cyan-500 text-slate-950 hover:bg-cyan-400 disabled:opacity-60'
+              : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 disabled:opacity-60'
           }`}
         >
           <CheckCircle2 className="h-4 w-4" />
@@ -133,7 +133,7 @@ export const OfferDetailDrawer: React.FC<OfferDetailDrawerProps> = ({
           <button
             type="button"
             onClick={() => onOpenChat(listing)}
-            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-cyan-400/60 bg-cyan-500/15 px-3 text-xs font-semibold text-cyan-100 transition-colors hover:bg-cyan-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-emerald-400/60 bg-emerald-500/15 px-3 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <MessageSquare className="h-4 w-4 shrink-0 text-emerald-700" />
             <span className="truncate">Napisz do autora</span>
@@ -141,7 +141,7 @@ export const OfferDetailDrawer: React.FC<OfferDetailDrawerProps> = ({
           <button
             type="button"
             onClick={() => onOpenVideo(listing)}
-            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-emerald-100 bg-white/95 px-3 text-xs font-semibold text-slate-900 transition-colors hover:border-amber-400/60 hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-emerald-100 bg-white/95 px-3 text-xs font-semibold text-slate-900 transition-colors hover:border-amber-400/60 hover:bg-white/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             <Video className="h-4 w-4 shrink-0 text-amber-400" />
             <span className="whitespace-nowrap">Wideo tłumacz</span>

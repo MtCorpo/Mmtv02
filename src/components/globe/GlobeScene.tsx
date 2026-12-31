@@ -451,8 +451,8 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
             }}
             className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold shadow-xl transition-colors ${
               showList
-                ? 'border-cyan-300 bg-cyan-500 text-slate-950'
-                : 'border-emerald-100 bg-white/95 text-white hover:border-cyan-400'
+                ? 'border-emerald-300 bg-emerald-500 text-slate-950'
+                : 'border-emerald-100 bg-white/95 text-white hover:border-emerald-400'
             }`}
           >
             <Search className="h-3.5 w-3.5" />
@@ -468,7 +468,7 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
             className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold shadow-xl transition-colors ${
               showTickets
                 ? 'border-amber-300 bg-amber-500 text-slate-950'
-                : 'border-emerald-100 bg-white/95 text-amber-200 hover:border-amber-400'
+                : 'border-emerald-100 bg-white/95 text-amber-700 hover:border-amber-400'
             }`}
           >
             <Ticket className="h-3.5 w-3.5" />
@@ -486,13 +486,13 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Szukaj kraju lub stolicy..."
-                className="w-full bg-transparent text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowList(false)}
                 aria-label="Zamknij listę"
-                className="text-slate-600 hover:text-white"
+                className="text-slate-600 hover:text-emerald-700"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -505,7 +505,7 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
                   onClick={() => setRegionFilter(reg)}
                   className={`shrink-0 rounded-lg px-2 py-1 text-[10px] font-semibold ${
                     regionFilter === reg
-                      ? 'bg-cyan-500 text-slate-950'
+                      ? 'bg-emerald-500 text-slate-950'
                       : 'text-slate-700 hover:bg-white/95'
                   }`}
                 >
@@ -526,7 +526,7 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
                       setShowList(false);
                     }}
                     className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors ${
-                      sel ? 'bg-amber-500/20 text-amber-200' : 'text-slate-800 hover:bg-white/95'
+                      sel ? 'bg-amber-500/20 text-amber-700' : 'text-slate-800 hover:bg-white/95'
                     }`}
                   >
                     <div className="min-w-0">
@@ -537,7 +537,7 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       {cap.linkedCityId && (
-                        <span className="rounded bg-cyan-500/20 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
+                        <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
                           3D
                         </span>
                       )}
@@ -554,11 +554,11 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
         {showTickets && (
           <div className="flex max-h-[48vh] w-[min(320px,88vw)] flex-col overflow-hidden rounded-2xl border border-emerald-100 bg-white/95 shadow-2xl">
             <div className="flex items-center justify-between border-b border-emerald-100 px-3 py-2.5">
-              <span className="text-xs font-bold text-white">Moje cyfrowe bilety ({tickets.length})</span>
+              <span className="text-xs font-bold text-slate-900">Moje cyfrowe bilety ({tickets.length})</span>
               <button
                 type="button"
                 onClick={() => setShowTickets(false)}
-                className="text-slate-600 hover:text-white"
+                className="text-slate-600 hover:text-emerald-700"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -572,16 +572,16 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
                 tickets.map((tk) => (
                   <div
                     key={tk.id}
-                    className="rounded-xl border border-emerald-500/35 bg-emerald-950/20 p-2.5 text-xs"
+                    className="rounded-xl border border-emerald-500/35 bg-emerald-50 p-2.5 text-xs"
                   >
-                    <div className="flex items-center justify-between font-semibold text-white">
+                    <div className="flex items-center justify-between font-semibold text-slate-900">
                       <span>{tk.fromName}</span>
                       <ArrowRight className="h-3 w-3 text-emerald-400" />
                       <span>{tk.toName}</span>
                     </div>
                     <div className="mt-1 flex items-center justify-between text-[10px] text-slate-600">
                       <span>{tk.toCountry} · {tk.distanceKm} km · {tk.durationLabel}</span>
-                      <span className="font-mono text-amber-300">-{tk.costPts} pkt</span>
+                      <span className="font-mono text-amber-700">-{tk.costPts} pkt</span>
                     </div>
                   </div>
                 ))
@@ -598,7 +598,7 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
             <div className="flex items-center gap-2 text-xs text-slate-600">
               <span className="truncate font-medium text-emerald-700">{currentCap.capital}</span>
               <ArrowRight className="h-3 w-3 shrink-0" />
-              <span className="truncate font-bold text-white">
+              <span className="truncate font-bold text-slate-900">
                 {selectedCap.capital}, {selectedCap.country}
               </span>
               {isVisited && (
@@ -609,8 +609,8 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
               )}
             </div>
             <div className="mt-0.5 text-[11px] text-slate-600">
-              {selectedCap.region} · Paszport: <span className="font-mono text-white">{visitedCapitals.length}/192</span> stolic ·
-              Twoje punkty: <span className="inline-flex items-center gap-0.5 font-mono font-semibold text-amber-300"><Star className="h-3 w-3 fill-amber-400" />{points}</span>
+              {selectedCap.region} · Paszport: <span className="font-mono text-slate-900">{visitedCapitals.length}/192</span> stolic ·
+              Twoje punkty: <span className="inline-flex items-center gap-0.5 font-mono font-semibold text-amber-700"><Star className="h-3 w-3 fill-amber-400" />{points}</span>
             </div>
           </div>
 
@@ -618,7 +618,7 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
             <button
               type="button"
               onClick={() => onOpenGoogleLive(selectedCap)}
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-400/50 bg-amber-500/15 px-2.5 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/25"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-400/50 bg-amber-500/15 px-2.5 text-[11px] font-semibold text-amber-700 hover:bg-amber-500/25"
             >
               <MapIcon className="h-3.5 w-3.5" />
               <span>Google Live</span>
@@ -627,7 +627,7 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
               <button
                 type="button"
                 onClick={() => onEnterCity(selectedCap.linkedCityId!)}
-                className="inline-flex h-8 items-center gap-1 rounded-lg bg-cyan-500 px-2.5 text-[11px] font-semibold text-slate-950 hover:bg-cyan-400"
+                className="inline-flex h-8 items-center gap-1 rounded-lg bg-emerald-500 px-2.5 text-[11px] font-semibold text-slate-950 hover:bg-emerald-400"
               >
                 <MapPin className="h-3.5 w-3.5" />
                 <span>Rynek 3D</span>
@@ -660,16 +660,16 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
                   className={`flex flex-col items-start rounded-xl border p-2 text-left transition-colors ${
                     affordable
                       ? 'border-emerald-100 bg-white/95 hover:border-amber-400 hover:bg-white/95'
-                      : 'border-cyan-500/35 bg-white/95 hover:border-cyan-400'
+                      : 'border-emerald-500/35 bg-white/95 hover:border-emerald-400'
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
                     <Icon className="h-3.5 w-3.5 text-emerald-700" />
-                    <span className="font-mono text-[10px] font-bold text-amber-300">
+                    <span className="font-mono text-[10px] font-bold text-amber-700">
                       {affordable ? `${q.costPts} pkt` : 'E-bilet'}
                     </span>
                   </div>
-                  <div className="mt-1 truncate text-[11px] font-semibold text-white">
+                  <div className="mt-1 truncate text-[11px] font-semibold text-slate-900">
                     {q.label}
                   </div>
                   <div className="text-[10px] text-slate-600">
@@ -680,7 +680,7 @@ export const GlobeScene: React.FC<GlobeSceneProps> = ({
             })}
           </div>
         ) : (
-          <div className="mt-2.5 flex items-center justify-between rounded-xl border border-cyan-500/30 bg-cyan-950/20 px-3 py-2 text-xs text-cyan-200">
+          <div className="mt-2.5 flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
             <span>Tutaj aktualnie przebywasz! Obróć glob lub dotknij dowolnej z 192 stolic, aby zaplanować podróż.</span>
           </div>
         )}

@@ -95,7 +95,7 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
         <span className="flex items-center gap-2.5">
           {icon}
           <span>
-            <span className="block text-sm font-semibold text-white">{title}</span>
+            <span className="block text-sm font-semibold text-slate-900">{title}</span>
             <span className="block text-[11px] text-slate-600">{subtitle}</span>
           </span>
         </span>
@@ -116,7 +116,7 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
       <div className="custom-scroll max-h-[88dvh] w-[min(760px,96vw)] overflow-y-auto rounded-2xl border border-emerald-100 bg-white/95 p-4 shadow-2xl">
         <div className="mb-3 flex items-center justify-between">
           <div>
-            <div className="flex items-center gap-2 text-sm font-semibold text-white">
+            <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
               <ShoppingBag className="h-4 w-4 text-emerald-700" /> Marketplace awatara
             </div>
             <div className="text-[11px] text-slate-600">
@@ -124,7 +124,7 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
             </div>
           </div>
           <button type="button" onClick={onClose} aria-label="Zamknij"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 hover:text-white">
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 hover:text-emerald-700">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -133,7 +133,7 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
           <input value={query} onChange={(e) => setQuery(e.target.value)}
             placeholder="Szukaj ubrań, przyborów, fantów..."
-            className="h-10 w-full rounded-xl border border-emerald-100 bg-white/95 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none" />
+            className="h-10 w-full rounded-xl border border-emerald-100 bg-white/95 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none" />
         </div>
 
         <div className="flex flex-col gap-2.5">
@@ -151,11 +151,11 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
                     const isEquipped = equipped.includes(item.id);
                     return (
                       <article key={item.id}
-                        className="overflow-hidden rounded-xl border border-emerald-100 bg-white/95 transition-colors hover:border-cyan-400/60">
+                        className="overflow-hidden rounded-xl border border-emerald-100 bg-white/95 transition-colors hover:border-emerald-400/60">
                         <div className="relative">
                           <ItemImage item={item} />
                           {item.tag && (
-                            <span className="absolute left-2 top-2 rounded-full border border-cyan-400/50 bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                            <span className="absolute left-2 top-2 rounded-full border border-emerald-400/50 bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
                               {item.tag}
                             </span>
                           )}
@@ -172,19 +172,19 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
                           )}
                         </div>
                         <div className="p-2.5">
-                          <h3 className="min-h-8 text-xs font-semibold leading-tight text-white">{item.name}</h3>
+                          <h3 className="min-h-8 text-xs font-semibold leading-tight text-slate-900">{item.name}</h3>
                           {item.spec && <p className="mt-1 text-[10px] leading-snug text-slate-600">{item.spec}</p>}
                           <div className="mt-1 font-mono text-sm font-bold text-amber-400">{item.pricePln} zł</div>
                           <div className="mt-2 flex gap-1.5">
                             <button type="button" onClick={() => addToCart(item.id)}
-                              className="h-8 flex-1 rounded-lg bg-cyan-500 text-[11px] font-bold text-slate-950 transition-colors hover:bg-cyan-400">
+                              className="h-8 flex-1 rounded-lg bg-emerald-500 text-[11px] font-bold text-slate-950 transition-colors hover:bg-emerald-400">
                               Do koszyka
                             </button>
                             <button type="button" onClick={() => toggleEquipped(item.id)}
                               className={`h-8 rounded-lg border px-2 text-[11px] font-semibold transition-colors ${
                                 isEquipped
                                   ? 'border-emerald-400/60 text-emerald-300'
-                                  : 'border-emerald-100 text-slate-700 hover:border-cyan-400/60 hover:text-white'
+                                  : 'border-emerald-100 text-slate-700 hover:border-emerald-400/60 hover:text-emerald-700'
                               }`}>
                               {isEquipped ? 'Zdejmij' : 'Załóż'}
                             </button>
@@ -214,7 +214,7 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
                   if (!item) return null;
                   return (
                     <button key={id} type="button" onClick={() => toggleEquipped(id)}
-                      className="flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-200">
+                      className="flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-800">
                       <span aria-hidden>{item.emoji}</span> {item.name} <X className="h-3 w-3" />
                     </button>
                   );
@@ -244,12 +244,12 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
                       <span className="min-w-0 flex-1 truncate">{item.name}</span>
                       <span className="flex items-center gap-1">
                         <button type="button" aria-label="Mniej" onClick={() => setQty(item.id, qty - 1)}
-                          className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-100 hover:border-cyan-400/60">
+                          className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-100 hover:border-emerald-400/60">
                           <Minus className="h-3 w-3" />
                         </button>
                         <span className="w-6 text-center font-mono">{qty}</span>
                         <button type="button" aria-label="Więcej" onClick={() => setQty(item.id, qty + 1)}
-                          className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-100 hover:border-cyan-400/60">
+                          className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-100 hover:border-emerald-400/60">
                           <Plus className="h-3 w-3" />
                         </button>
                       </span>
@@ -262,10 +262,10 @@ export function AvatarMarketplaceDrawer({ open, onClose }: Props) {
                   ))}
                 </ul>
                 <div className="mt-3 flex items-center justify-between">
-                  <span className="text-sm font-semibold text-white">Razem: <span className="font-mono text-amber-400">{cartTotal} zł</span></span>
+                  <span className="text-sm font-semibold text-slate-900">Razem: <span className="font-mono text-amber-400">{cartTotal} zł</span></span>
                   <button type="button"
                     onClick={() => { setCart({}); setOrdered(true); }}
-                    className="h-9 rounded-xl bg-cyan-500 px-4 text-xs font-bold text-slate-950 transition-colors hover:bg-cyan-400">
+                    className="h-9 rounded-xl bg-emerald-500 px-4 text-xs font-bold text-slate-950 transition-colors hover:bg-emerald-400">
                     Zamów (demo)
                   </button>
                 </div>

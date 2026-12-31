@@ -776,7 +776,7 @@ export default function App() {
             setSelectedListing(null);
             setResetCamTick((t) => t + 1);
           }}
-          className="text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           GigMiasto
         </button>
@@ -798,13 +798,13 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => handleSelectNav(item.id)}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                  isActive ? 'text-emerald-700' : 'text-slate-700 hover:text-white'
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                  isActive ? 'text-emerald-700' : 'text-slate-700 hover:text-emerald-700'
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute inset-x-0 -bottom-[19px] h-[2px] bg-cyan-400" />
+                  <span className="absolute inset-x-0 -bottom-[19px] h-[2px] bg-emerald-400" />
                 )}
               </button>
             );
@@ -817,11 +817,11 @@ export default function App() {
             type="button"
             onClick={() => setMissionsOpen(true)}
             aria-label="Otwórz misje i punkty"
-            className="flex h-9 items-center gap-1.5 rounded-xl border border-amber-400/45 bg-amber-500/12 px-2.5 text-xs font-semibold text-amber-200 transition-colors hover:bg-amber-500/20 whitespace-nowrap shrink-0 sm:px-3"
+            className="flex h-9 items-center gap-1.5 rounded-xl border border-amber-400/45 bg-amber-500/12 px-2.5 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-500/20 whitespace-nowrap shrink-0 sm:px-3"
           >
             <Trophy className="h-3.5 w-3.5 text-amber-400" />
             <span className="hidden sm:inline">LVL {getPlayerLevel(progress.points).level}</span>
-            <span className="inline-flex items-center gap-0.5 font-mono tabular-nums text-amber-300">
+            <span className="inline-flex items-center gap-0.5 font-mono tabular-nums text-amber-700">
               <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
               {progress.points}
             </span>
@@ -855,7 +855,7 @@ export default function App() {
               type="button"
               onClick={() => handleSelectNav(item.id)}
               className={`flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-medium whitespace-nowrap ${
-                isActive ? 'bg-cyan-500 text-slate-950' : 'text-slate-700 hover:bg-white/95'
+                isActive ? 'bg-emerald-500 text-slate-950' : 'text-slate-700 hover:bg-white/95'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -971,8 +971,8 @@ export default function App() {
             }}
             className={`flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold whitespace-nowrap transition-colors sm:px-3 ${
               viewMode === 'street'
-                ? 'bg-cyan-500 text-slate-950'
-                : 'text-slate-700 hover:bg-white/95 hover:text-white'
+                ? 'bg-emerald-500 text-slate-950'
+                : 'text-slate-700 hover:bg-white/95 hover:text-emerald-700'
             }`}
           >
             <MapPin className="h-3.5 w-3.5" />
@@ -987,8 +987,8 @@ export default function App() {
             }}
             className={`flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold whitespace-nowrap transition-colors sm:px-3 ${
               viewMode === 'globe'
-                ? 'bg-cyan-500 text-slate-950'
-                : 'text-slate-700 hover:bg-white/95 hover:text-white'
+                ? 'bg-emerald-500 text-slate-950'
+                : 'text-slate-700 hover:bg-white/95 hover:text-emerald-700'
             }`}
           >
             <Globe2 className="h-3.5 w-3.5" />
@@ -1004,7 +1004,7 @@ export default function App() {
             className={`flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold whitespace-nowrap transition-colors sm:px-3 ${
               viewMode === 'gmaps'
                 ? 'bg-amber-500 text-slate-950'
-                : 'border border-amber-400/40 bg-amber-500/12 text-amber-200 hover:bg-amber-500/25'
+                : 'border border-amber-400/40 bg-amber-500/12 text-amber-700 hover:bg-amber-500/25'
             }`}
           >
             <MapIcon className="h-3.5 w-3.5" />
@@ -1026,7 +1026,7 @@ export default function App() {
                 className={`h-8 rounded-lg px-2.5 text-xs font-medium whitespace-nowrap transition-colors sm:px-3 ${
                   active
                     ? 'bg-slate-100 text-slate-950'
-                    : 'text-slate-700 hover:bg-white/95 hover:text-white'
+                    : 'text-slate-700 hover:bg-white/95 hover:text-emerald-700'
                 }`}
               >
                 {ct.label}
@@ -1053,7 +1053,7 @@ export default function App() {
                 className={`h-6 rounded-md border px-2 text-[11px] font-semibold whitespace-nowrap transition-colors ${
                   active
                     ? p.badgeClass
-                    : 'border-emerald-100 bg-white/95 text-slate-700 hover:border-slate-500 hover:text-white'
+                    : 'border-emerald-100 bg-white/95 text-slate-700 hover:border-slate-500 hover:text-emerald-700'
                 }`}
               >
                 {p.shortLabel}
@@ -1078,8 +1078,8 @@ export default function App() {
                     title={cm.hint}
                     className={`h-6 rounded-md px-2 text-[11px] font-semibold whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-cyan-500 text-slate-950'
-                        : 'bg-white/95 text-slate-700 hover:bg-emerald-50 hover:text-white'
+                        ? 'bg-emerald-500 text-slate-950'
+                        : 'bg-white/95 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700'
                     }`}
                   >
                     {cm.label}
@@ -1112,7 +1112,7 @@ export default function App() {
 
         {viewMode !== 'gmaps' && (
           <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-700 drop-shadow">
-          <span className="font-semibold text-white">
+          <span className="font-semibold text-slate-900">
             {viewMode === 'globe'
               ? 'Glob 3D — wybierz kraj'
               : `${currentCity.name} · ${currentZone === 'rynek' ? 'Rynek (plac)' : currentCity.district}`}
@@ -1125,8 +1125,8 @@ export default function App() {
                 onClick={() => handleGoToZone(currentZone === 'rynek' ? 'street' : 'rynek')}
                 className={`inline-flex h-7 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors ${
                   currentZone === 'rynek'
-                    ? 'border-amber-400/60 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30'
-                    : 'border-cyan-400/60 bg-cyan-500/20 text-cyan-100 hover:bg-cyan-500/30'
+                    ? 'border-amber-400/60 bg-amber-500/20 text-amber-700 hover:bg-amber-500/30'
+                    : 'border-emerald-400/60 bg-emerald-500/20 text-emerald-800 hover:bg-emerald-500/30'
                 }`}
               >
                 <Landmark className="h-3.5 w-3.5" />
@@ -1138,12 +1138,12 @@ export default function App() {
                   type="button"
                   onClick={handleCycleAtmosphere}
                   title="Zmień oświetlenie (Auto aktualizuje się samo)"
-                  className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-emerald-100 bg-white/95 px-2.5 text-[11px] font-medium text-slate-800 hover:border-cyan-400/60 hover:text-white"
+                  className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-emerald-100 bg-white/95 px-2.5 text-[11px] font-medium text-slate-800 hover:border-emerald-400/60 hover:text-emerald-700"
                 >
                   {atmosphereMode === 'auto' ? (
                     <Sparkles className="h-3 w-3 text-emerald-700" />
                   ) : atmosphereMode === 'day' ? (
-                    <Sun className="h-3 w-3 text-amber-300" />
+                    <Sun className="h-3 w-3 text-amber-700" />
                   ) : atmosphereMode === 'dusk' ? (
                     <Sunset className="h-3 w-3 text-orange-400" />
                   ) : (
@@ -1161,7 +1161,7 @@ export default function App() {
                 type="button"
                 onClick={() => setResetCamTick((t) => t + 1)}
                 aria-label="Resetuj kamerę"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-100 bg-white/95 text-slate-700 hover:text-white"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-100 bg-white/95 text-slate-700 hover:text-emerald-700"
               >
                 <RotateCcw className="h-3 w-3" />
               </button>
@@ -1173,15 +1173,15 @@ export default function App() {
 
       {/* Proximity greeting card whenever walking near ANY passerby in Street View */}
       {viewMode === 'street' && nearbyPerson && !selectedListing && !chatOpen && (
-        <div className="fixed left-1/2 top-[248px] z-20 flex max-w-[94vw] -translate-x-1/2 items-center gap-3 rounded-xl border border-cyan-400/70 bg-white/95 px-3.5 py-2.5 shadow-xl md:top-[252px]">
+        <div className="fixed left-1/2 top-[248px] z-20 flex max-w-[94vw] -translate-x-1/2 items-center gap-3 rounded-xl border border-emerald-400/70 bg-white/95 px-3.5 py-2.5 shadow-xl md:top-[252px]">
           <div
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-slate-900"
             style={{ backgroundColor: nearbyPerson.shirtColor }}
           >
             {nearbyPerson.name.slice(0, 2).toUpperCase()}
           </div>
           <div className="min-w-0">
-            <div className="truncate text-xs font-semibold text-white">{nearbyPerson.name}</div>
+            <div className="truncate text-xs font-semibold text-slate-900">{nearbyPerson.name}</div>
             <div className="truncate text-[11px] text-slate-700">
               {nearbyPerson.role} · {nearbyPerson.language.toUpperCase()}
             </div>
@@ -1193,7 +1193,7 @@ export default function App() {
               setChatInitialMode('chat');
               setChatOpen(true);
             }}
-            className="ml-1 flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-cyan-500 px-3 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+            className="ml-1 flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-emerald-500 px-3 text-xs font-semibold text-slate-950 hover:bg-emerald-400"
           >
             <MessageSquare className="h-3.5 w-3.5" />
             <span>Rozmawiaj</span>
@@ -1272,11 +1272,11 @@ export default function App() {
                   className={`flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold transition-colors ${
                     active
                       ? m.id === 'fly'
-                        ? 'bg-cyan-500 text-slate-950'
+                        ? 'bg-emerald-500 text-slate-950'
                         : m.id === 'drive'
                           ? 'bg-amber-500 text-slate-950'
                           : 'bg-slate-100 text-slate-950'
-                      : 'text-slate-700 hover:bg-white/95 hover:text-white'
+                      : 'text-slate-700 hover:bg-white/95 hover:text-emerald-700'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -1299,7 +1299,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setDockOpen((v) => !v)}
-            className="mb-1.5 flex h-7 items-center gap-1.5 rounded-t-xl border border-b-0 border-emerald-100 bg-white/95 px-3.5 text-[11px] font-medium text-slate-700 transition-colors hover:text-white"
+            className="mb-1.5 flex h-7 items-center gap-1.5 rounded-t-xl border border-b-0 border-emerald-100 bg-white/95 px-3.5 text-[11px] font-medium text-slate-700 transition-colors hover:text-emerald-700"
           >
             {dockOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronUp className="h-3.5 w-3.5" />}
             <span>{dockOpen ? 'Ukryj panel' : 'Pokaż oferty i filtry'}</span>
@@ -1310,21 +1310,21 @@ export default function App() {
               {/* Chowane kafelki: wyszukiwarka / oferty / sieć 50 hubów, 150 lokali, 192 stolice */}
               <div className="mb-3 grid grid-cols-5 gap-2">
                 <button type="button" onClick={() => setSearchTileOpen((v) => !v)}
-                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-100 bg-white/95 px-2 text-xs font-semibold text-white hover:border-cyan-400/70">
+                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-100 bg-white/95 px-2 text-xs font-semibold text-slate-900 hover:border-emerald-400/70">
                   <Search className="h-4 w-4 text-emerald-700" /><span>Wyszukiwarka</span>
                   {searchTileOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                 </button>
                 <button type="button" onClick={() => setOffersTileOpen((v) => !v)}
-                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-100 bg-white/95 px-2 text-xs font-semibold text-white hover:border-cyan-400/70">
+                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-100 bg-white/95 px-2 text-xs font-semibold text-slate-900 hover:border-emerald-400/70">
                   <Briefcase className="h-4 w-4 text-emerald-700" /><span>Oferty</span>
                   {offersTileOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                 </button>
                 <button type="button" onClick={() => setNetworkOpen(true)}
-                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-100 bg-white/95 px-2 text-xs font-semibold text-white hover:border-cyan-400/70">
+                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-100 bg-white/95 px-2 text-xs font-semibold text-slate-900 hover:border-emerald-400/70">
                   <Globe2 className="h-4 w-4 text-emerald-700" /><span>50 hubów · 192</span>
                 </button>
                 <button type="button" onClick={() => setMarketplaceOpen(true)}
-                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-100 bg-white/95 px-2 text-xs font-semibold text-white hover:border-cyan-400/70">
+                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-100 bg-white/95 px-2 text-xs font-semibold text-slate-900 hover:border-emerald-400/70">
                   <ShoppingBag className="h-4 w-4 text-amber-400" /><span>Marketplace</span>
                 </button>
                 <button type="button" onClick={() => setMmtOpen(true)}
@@ -1342,7 +1342,7 @@ export default function App() {
                     value={searchQuery}
                     onChange={(e) => handleSearchChange(e.target.value)}
                     placeholder="Wpisz miasto, ulicę, kraj..."
-                    className="h-10 w-full rounded-xl border border-emerald-100 bg-white/95 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-emerald-100 bg-white/95 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none"
                   />
                 </div>
 
@@ -1364,7 +1364,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setPeopleOpen(true)}
-                  className="flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-100 bg-white/95 px-4 text-xs font-semibold text-white transition-colors hover:border-cyan-400/70"
+                  className="flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-100 bg-white/95 px-4 text-xs font-semibold text-slate-900 transition-colors hover:border-emerald-400/70"
                 >
                   <Users className="h-4 w-4 text-emerald-700" />
                   <span className="whitespace-nowrap">Szukam / Ludzie</span>
@@ -1412,10 +1412,10 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setSelectedListing(activeCarouselItem)}
-                    className="flex w-full items-center justify-between gap-4 rounded-xl border border-emerald-100 bg-white/95 px-3.5 py-2.5 text-left transition-colors hover:border-cyan-400/70"
+                    className="flex w-full items-center justify-between gap-4 rounded-xl border border-emerald-100 bg-white/95 px-3.5 py-2.5 text-left transition-colors hover:border-emerald-400/70"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/15 text-emerald-700">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-700">
                         {activeCarouselItem.category === 'zlecenia' ? (
                           <Briefcase className="h-4 w-4" />
                         ) : activeCarouselItem.category === 'noclegi' ? (
@@ -1425,7 +1425,7 @@ export default function App() {
                         )}
                       </div>
                       <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-white">
+                        <div className="truncate text-sm font-semibold text-slate-900">
                           {activeCarouselItem.title}
                         </div>
                         <div className="truncate text-xs text-slate-600">
@@ -1536,7 +1536,7 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className="fixed right-4 top-20 z-50 rounded-xl border border-cyan-500/50 bg-white/95 px-4 py-2.5 text-xs font-medium text-cyan-100 shadow-xl"
+          className="fixed right-4 top-20 z-50 rounded-xl border border-emerald-500/50 bg-white/95 px-4 py-2.5 text-xs font-medium text-emerald-800 shadow-xl"
         >
           {toast}
         </div>

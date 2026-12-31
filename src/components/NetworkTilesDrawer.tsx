@@ -23,7 +23,7 @@ function Tile({
       <button type="button" onClick={() => setOpenTile(open ? null : id)}
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left">
         <span>
-          <span className="block text-sm font-semibold text-white">{title}</span>
+          <span className="block text-sm font-semibold text-slate-900">{title}</span>
           <span className="block text-[11px] text-slate-600">{subtitle}</span>
         </span>
         {open ? <ChevronUp className="h-4 w-4 text-emerald-700" /> : <ChevronDown className="h-4 w-4 text-emerald-700" />}
@@ -33,7 +33,7 @@ function Tile({
   );
 }
 
-const searchBox = 'h-10 w-full rounded-xl border border-emerald-100 bg-white/95 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none';
+const searchBox = 'h-10 w-full rounded-xl border border-emerald-100 bg-white/95 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none';
 
 export function NetworkTilesDrawer({ open, onClose, onSelectCapital }: Props) {
   const [openTile, setOpenTile] = useState<TileId | null>(null);
@@ -78,13 +78,13 @@ export function NetworkTilesDrawer({ open, onClose, onSelectCapital }: Props) {
       <div className="max-h-[88dvh] w-[min(720px,96vw)] overflow-y-auto rounded-2xl border border-emerald-100 bg-white/95 p-4 shadow-2xl">
         <div className="mb-3 flex items-center justify-between">
           <div>
-            <div className="text-sm font-semibold text-white">Sieć MTC · {selected.country}</div>
+            <div className="text-sm font-semibold text-slate-900">Sieć MTC · {selected.country}</div>
             <div className="text-[11px] text-slate-600">
               50 hubów · 150 lokali w każdym kraju · {WORLD_CAPITALS.length} stolic
             </div>
           </div>
           <button type="button" onClick={onClose} aria-label="Zamknij"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 hover:text-white">
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-100 text-slate-700 hover:text-emerald-700">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -103,8 +103,8 @@ export function NetworkTilesDrawer({ open, onClose, onSelectCapital }: Props) {
                   onClick={() => { setSelected(c); onSelectCapital?.(c); }}
                   className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
                     c.code === selected.code
-                      ? 'border-cyan-400/70 bg-cyan-500/15 text-white'
-                      : 'border-emerald-100 bg-white/95 text-slate-700 hover:border-cyan-400/50'
+                      ? 'border-emerald-400/70 bg-emerald-500/15 text-white'
+                      : 'border-emerald-100 bg-white/95 text-slate-700 hover:border-emerald-400/50'
                   }`}>
                   <Globe2 className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
                   <span className="min-w-0 truncate">{c.capital} · {c.country}</span>

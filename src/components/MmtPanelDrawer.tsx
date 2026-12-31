@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { X, ShieldCheck, Mail, EyeOff, Building2, BadgeCheck, Scale, Car, HeartHandshake, BellRing, FileCheck2 } from 'lucide-react';
 
-type Tab = 'login' | 'licencje' | 'zaopatrzenie' | 'leasing' | 'opieka';
+type Tab = 'login' | 'licencje' | 'zaopatrzenie' | 'leasing' | 'opieka' | 'rekrutacja' | 'wizyty' | 'compliance';
 
 export function MmtPanelDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [tab, setTab] = useState<Tab>('login');
   const [notice, setNotice] = useState('');
   const [email, setEmail] = useState('');
   const [lease, setLease] = useState({ rola: 'Lekarz', licencja: '', nip: '', certyfikat: false });
+  const [recruit, setRecruit] = useState({ kategoria: 'Medyk / lekarz', licencja: '', certyfikat: false, brakKar: false });
+  const [visit, setVisit] = useState({ specjalista: 'Stomatolog', miasto: '', tryb: 'Wizyta w gabinecie', termin: '' });
+  const [geo, setGeo] = useState('');
   if (!open) return null;
   const tabs: { id: Tab; label: string }[] = [
     { id: 'login', label: 'Logowanie' },
@@ -15,6 +18,9 @@ export function MmtPanelDrawer({ open, onClose }: { open: boolean; onClose: () =
     { id: 'zaopatrzenie', label: 'Zaopatrzenie' },
     { id: 'leasing', label: 'Leasing EV' },
     { id: 'opieka', label: 'Opieka i seniorzy' },
+    { id: 'rekrutacja', label: 'Rekrutacja medyków' },
+    { id: 'wizyty', label: 'Wizyty prywatne' },
+    { id: 'compliance', label: 'Compliance marketplace' },
   ];
   const card = 'rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm';
   const input = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-600';
@@ -167,6 +173,95 @@ export function MmtPanelDrawer({ open, onClose }: { open: boolean; onClose: () =
             </section>
           </div>
         )}
+        {tab === 'rekrutacja' && (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <section className={card}>
+              <BadgeCheck className="h-6 w-6 text-emerald-700" />
+              <h3 className="mt-2 font-bold">Kto może się zarejestrować</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+                <li>Medycy i lekarze, w tym lekarze emerytowani — teleporady jako dodatkowy dochód, nieregulowany czas pracy</li>
+                <li>Pielęgniarze i pielęgniarki, rehabilitanci</li>
+                <li>Opiekunowie osób starszych i niepełnosprawnych, opiekunowie medyczni</li>
+                <li>Operatorzy karetek i kierowcy pojazdów uprzywilejowanych</li>
+                <li>Wizyty domowe oraz telemedycyna wideo</li>
+              </ul>
+            </section>
+            <section className={card}>
+              <FileCheck2 className="h-6 w-6 text-emerald-700" />
+              <h3 className="mt-2 font-bold">Warunki rejestracji</h3>
+              <p className="mt-1 text-sm text-slate-600">Wymagane: licencja lub certyfikaty, świadectwa i uprawnienia właściwej kategorii albo potwierdzone szkolenia opieki. Rejestracja tylko dla osób bez kar dyscyplinarnych.</p>
+              <div className="mt-3 grid gap-2">
+                <select className={input} value={recruit.kategoria} onChange={(e) => setRecruit({ ...recruit, kategoria: e.target.value })}>
+                  <option>Medyk / lekarz</option><option>Lekarz emerytowany — teleporady</option><option>Pielęgniarz / pielęgniarka</option><option>Rehabilitant</option><option>Opiekun osób starszych / niepełnosprawnych</option><option>Opiekun medyczny</option><option>Operator karetki / pojazd uprzywilejowany</option><option>Wizyty domowe</option><option>Telemedycyna wideo</option>
+                </select>
+                <input className={input} placeholder="Numer licencji / uprawnień" value={recruit.licencja} onChange={(e) => setRecruit({ ...recruit, licencja: e.target.value })} />
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={recruit.certyfikat} onChange={(e) => setRecruit({ ...recruit, certyfikat: e.target.checked })} /> Posiadam certyfikaty / świadectwa / szkolenia do weryfikacji</label>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={recruit.brakKar} onChange={(e) => setRecruit({ ...recruit, brakKar: e.target.checked })} /> Oświadczam brak kar dyscyplinarnych</label>
+                <button type="button" className={btn} onClick={() => setNotice(recruit.licencja && recruit.certyfikat && recruit.brakKar ? 'Zgłoszenie przygotowane do weryfikacji licencji i certyfikatów. Nic nie wysłano automatycznie.' : 'Uzupełnij numer licencji, certyfikaty i oświadczenie o braku kar dyscyplinarnych.')}>Zarejestruj zgłoszenie</button>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {tab === 'wizyty' && (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <section className={card}>
+              <Building2 className="h-6 w-6 text-emerald-700" />
+              <h3 className="mt-2 font-bold">Prywatne wizyty — stomatolodzy i psychiatrzy</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+                <li>Umawianie wizyt prywatnych z automatyzacją terminów i przypomnieniami</li>
+                <li>Geolokalizacja: najbliższy gabinet i dostępność w okolicy pacjenta</li>
+                <li>Bezkonfliktowy rozwój platformy globalnej — terminy bez kolizji między gabinetami</li>
+                <li>Dane medyczne tylko w bazach gabinetów i lekarzy, MMT bez wglądu</li>
+              </ul>
+              <button type="button" className={`${btn} mt-3`} onClick={() => {
+                if (!navigator.geolocation) { setGeo('Geolokalizacja niedostępna w tej przeglądarce.'); return; }
+                navigator.geolocation.getCurrentPosition(
+                  () => setGeo('Lokalizacja pobrana lokalnie — pokażemy najbliższe gabinety po podpięciu partnerów.'),
+                  () => setGeo('Brak zgody na lokalizację — wybierz miasto ręcznie.'),
+                );
+              }}>Użyj mojej lokalizacji</button>
+              {geo && <p className="mt-2 text-sm text-slate-600">{geo}</p>}
+            </section>
+            <section className={card}>
+              <BellRing className="h-6 w-6 text-emerald-700" />
+              <h3 className="mt-2 font-bold">Umów termin</h3>
+              <div className="mt-3 grid gap-2">
+                <select className={input} value={visit.specjalista} onChange={(e) => setVisit({ ...visit, specjalista: e.target.value })}>
+                  <option>Stomatolog</option><option>Psychiatra</option><option>Medyk / lekarz</option><option>Pielęgniarz / pielęgniarka</option><option>Rehabilitant</option>
+                </select>
+                <input className={input} placeholder="Miasto" value={visit.miasto} onChange={(e) => setVisit({ ...visit, miasto: e.target.value })} />
+                <select className={input} value={visit.tryb} onChange={(e) => setVisit({ ...visit, tryb: e.target.value })}>
+                  <option>Wizyta w gabinecie</option><option>Teleporada wideo</option><option>Wizyta domowa</option>
+                </select>
+                <input className={input} type="datetime-local" value={visit.termin} onChange={(e) => setVisit({ ...visit, termin: e.target.value })} />
+                <button type="button" className={btn} onClick={() => setNotice(visit.miasto && visit.termin ? `Termin przygotowany: ${visit.specjalista}, ${visit.miasto}, ${visit.tryb}. Potwierdzenie po weryfikacji dostępności gabinetu — nic nie wysłano automatycznie.` : 'Wybierz miasto i termin wizyty.')}>Przygotuj rezerwację</button>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {tab === 'compliance' && (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <section className={card}>
+              <Scale className="h-6 w-6 text-emerald-700" />
+              <h3 className="mt-2 font-bold">Nadzór prawny marketplace</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+                <li>Codzienna analiza przepisów dzień w dzień</li>
+                <li>System sam blokuje usługi i produkty, których nie jesteśmy w stanie realizować zgodnie z prawem</li>
+                <li>Rygor nadzoru przesyłek niezgodnych z prawem — blokada wysyłki</li>
+                <li>Dostawy wyłącznie zgodnie z prawem kraju i licencjami klientów</li>
+              </ul>
+            </section>
+            <section className={card}>
+              <ShieldCheck className="h-6 w-6 text-emerald-700" />
+              <h3 className="mt-2 font-bold">Produkty zakazane do wysyłki</h3>
+              <p className="mt-1 text-sm text-slate-600">Zostają wyłącznie do podglądu edukacyjno-informacyjnego — bez możliwości zakupu i wysyłki. Bez porad medycznych; decyzje medyczne po stronie lekarzy i placówek.</p>
+              <button type="button" className={`${btn} mt-3`} onClick={() => setNotice('Compliance aktywne w interfejsie: blokada niezgodnych usług i przesyłek, zakazane produkty tylko do podglądu edukacyjnego.')}>Status compliance</button>
+            </section>
+          </div>
+        )}
+
       </div>
     </div>
   );

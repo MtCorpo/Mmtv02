@@ -703,16 +703,16 @@ const GtaWorldController: React.FC<{
         {/* Subtle digital neon cyan grid/radar aura matching user's screenshot */}
         <div
           ref={radarRingRef}
-          className="absolute left-0 top-0 h-56 w-56 rounded-full border border-cyan-400/25"
+          className="absolute left-0 top-0 h-56 w-56 rounded-full border border-emerald-400/25"
           style={{
             background:
               'radial-gradient(circle, rgba(6,182,212,0.14) 0%, rgba(6,182,212,0.04) 48%, rgba(6,182,212,0) 72%)',
             boxShadow: 'inset 0 0 28px rgba(6,182,212,0.18)',
           }}
         >
-          <div className="absolute inset-8 rounded-full border border-dashed border-cyan-300/30" />
-          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-cyan-400/15" />
-          <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-cyan-400/15" />
+          <div className="absolute inset-8 rounded-full border border-dashed border-emerald-300/30" />
+          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-emerald-400/15" />
+          <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-emerald-400/15" />
         </div>
 
         {/* Trail / drift smoke / plasma jet pool */}
@@ -731,8 +731,8 @@ const GtaWorldController: React.FC<{
           ref={waypointDomRef}
           className="absolute left-0 top-0 opacity-0 transition-opacity duration-150"
         >
-          <div className="h-9 w-9 animate-ping rounded-full border-2 border-cyan-400/70" />
-          <div className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
+          <div className="h-9 w-9 animate-ping rounded-full border-2 border-emerald-400/70" />
+          <div className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-emerald-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
         </div>
 
         {/* Collectible Golden Energy Stars across real GPS streets */}
@@ -747,7 +747,7 @@ const GtaWorldController: React.FC<{
             <div
               className={`flex h-9 w-9 items-center justify-center rounded-full border-2 shadow-lg ${
                 st.isSky
-                  ? 'border-cyan-200 bg-cyan-500/85 shadow-[0_0_16px_rgba(34,211,238,0.75)]'
+                  ? 'border-emerald-200 bg-emerald-500/85 shadow-[0_0_16px_rgba(34,211,238,0.75)]'
                   : 'border-amber-200 bg-amber-500/90 shadow-[0_0_16px_rgba(245,158,11,0.8)]'
               }`}
             >
@@ -755,7 +755,7 @@ const GtaWorldController: React.FC<{
                 <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
               </svg>
             </div>
-            <div className="mt-0.5 text-center text-[9px] font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
+            <div className="mt-0.5 text-center text-[9px] font-bold text-slate-900 drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)]">
               +{st.pts}
             </div>
           </div>
@@ -849,7 +849,7 @@ const GtaWorldController: React.FC<{
           </div>
 
           {/* Crisp floating tag */}
-          <div className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-cyan-400/60 bg-white/95 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-cyan-200 shadow-lg">
+          <div className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-emerald-400/60 bg-white/95 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-emerald-800 shadow-lg">
             {travelMode === 'fly'
               ? 'LOT · JET'
               : travelMode === 'drive'
@@ -935,7 +935,7 @@ const StreetViewStage: React.FC<{
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/95 p-6 text-center">
           <div className="max-w-sm space-y-3 rounded-2xl border border-emerald-100 bg-white/95 p-5 shadow-2xl">
             <Eye className="mx-auto h-7 w-7 text-amber-400" />
-            <p className="text-sm font-semibold text-white">
+            <p className="text-sm font-semibold text-slate-900">
               Brak widoku Street View w tym dokładnym punkcie
             </p>
             <p className="text-xs text-slate-600">
@@ -944,7 +944,7 @@ const StreetViewStage: React.FC<{
             <button
               type="button"
               onClick={onFallbackSatellite}
-              className="h-9 rounded-xl bg-cyan-500 px-4 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+              className="h-9 rounded-xl bg-emerald-500 px-4 text-xs font-semibold text-slate-950 hover:bg-emerald-400"
             >
               Wróć do mapy GTA 1
             </button>
@@ -1124,7 +1124,7 @@ export const LiveWorldMap: React.FC<LiveWorldMapProps> = ({
       <div className="flex h-full w-full items-center justify-center bg-white/95 p-6 text-center">
         <div className="max-w-md space-y-3 rounded-2xl border border-emerald-100 bg-white/95 p-6 shadow-2xl">
           <MapPin className="mx-auto h-8 w-8 text-emerald-700" />
-          <h2 className="text-base font-bold text-white">Brak klucza Google Maps</h2>
+          <h2 className="text-base font-bold text-slate-900">Brak klucza Google Maps</h2>
           <p className="text-xs text-slate-600">
             Skonfiguruj Google Maps Platform w panelu ustawień, aby włączyć mapy satelitarne, tryb GTA 1, Google 3D Live i Street View 360°.
           </p>
@@ -1229,7 +1229,7 @@ export const LiveWorldMap: React.FC<LiveWorldMapProps> = ({
                     <button
                       type="button"
                       onClick={() => onEnterGigCity(openHubId)}
-                      className="rounded-md bg-cyan-600 px-2 py-1 text-[10px] font-semibold text-white hover:bg-cyan-700"
+                      className="rounded-md bg-emerald-600 px-2 py-1 text-[10px] font-semibold text-white hover:bg-emerald-700"
                     >
                       Wejdź do GigMiasto 3D
                     </button>
@@ -1269,8 +1269,8 @@ export const LiveWorldMap: React.FC<LiveWorldMapProps> = ({
               }}
               className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold shadow-lg transition-colors ${
                 gtaActive
-                  ? 'border-cyan-300 bg-cyan-500 text-slate-950'
-                  : 'border-emerald-100 bg-white/95 text-slate-800 hover:border-cyan-400'
+                  ? 'border-emerald-300 bg-emerald-500 text-slate-950'
+                  : 'border-emerald-100 bg-white/95 text-slate-800 hover:border-emerald-400'
               }`}
             >
               <Gamepad2 className="h-3.5 w-3.5" />
@@ -1348,8 +1348,8 @@ export const LiveWorldMap: React.FC<LiveWorldMapProps> = ({
                 onClick={() => setOrbiting((o) => !o)}
                 className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold shadow-lg ${
                   orbiting
-                    ? 'border-cyan-300 bg-cyan-500 text-slate-950'
-                    : 'border-emerald-100 bg-white/95 text-cyan-200 hover:border-cyan-400'
+                    ? 'border-emerald-300 bg-emerald-500 text-slate-950'
+                    : 'border-emerald-100 bg-white/95 text-emerald-800 hover:border-emerald-400'
                 }`}
               >
                 <Orbit className="h-3.5 w-3.5" />
@@ -1360,13 +1360,13 @@ export const LiveWorldMap: React.FC<LiveWorldMapProps> = ({
 
           {/* Compact live telemetry pill when roaming the planet in GTA 1 mode */}
           {gtaActive && (
-            <div className="pointer-events-none mx-auto flex items-center gap-2.5 rounded-full border border-cyan-500/35 bg-white/95 px-3 py-1 text-[10px] font-medium text-slate-800 shadow-lg sm:text-[11px]">
+            <div className="pointer-events-none mx-auto flex items-center gap-2.5 rounded-full border border-emerald-500/35 bg-white/95 px-3 py-1 text-[10px] font-medium text-slate-800 shadow-lg sm:text-[11px]">
               <span className="inline-flex items-center gap-1 font-mono text-emerald-700 tabular-nums">
                 <Crosshair className="h-3 w-3" />
                 {telemetry.lat.toFixed(4)}, {telemetry.lng.toFixed(4)}
               </span>
               <span className="h-3 w-px bg-emerald-50" />
-              <span className="font-mono font-bold text-amber-300 tabular-nums">
+              <span className="font-mono font-bold text-amber-700 tabular-nums">
                 {telemetry.speedKmh} km/h
               </span>
               <span className="hidden h-3 w-px bg-emerald-50 sm:block" />
@@ -1385,7 +1385,7 @@ export const LiveWorldMap: React.FC<LiveWorldMapProps> = ({
                 type="button"
                 aria-label="Oddal mapę"
                 onClick={() => zoomControlRef.current?.(-1)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-100 bg-white/95 text-slate-800 hover:border-cyan-400 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-100 bg-white/95 text-slate-800 hover:border-emerald-400 hover:text-emerald-700"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -1393,7 +1393,7 @@ export const LiveWorldMap: React.FC<LiveWorldMapProps> = ({
                 type="button"
                 aria-label="Przybliż mapę"
                 onClick={() => zoomControlRef.current?.(1)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-100 bg-white/95 text-slate-800 hover:border-cyan-400 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-100 bg-white/95 text-slate-800 hover:border-emerald-400 hover:text-emerald-700"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -1402,7 +1402,7 @@ export const LiveWorldMap: React.FC<LiveWorldMapProps> = ({
 
           <div className="hidden items-center gap-1.5 border-r border-emerald-100 pr-2 text-xs text-slate-700 md:flex">
             <Navigation className="h-3.5 w-3.5 text-emerald-700" />
-            <span className="max-w-[120px] truncate font-semibold text-white">{target.name}</span>
+            <span className="max-w-[120px] truncate font-semibold text-slate-900">{target.name}</span>
           </div>
 
           {GIG_HUBS.map((hub) => (
@@ -1410,7 +1410,7 @@ export const LiveWorldMap: React.FC<LiveWorldMapProps> = ({
               key={hub.cityId}
               type="button"
               onClick={() => handleSelectHub(hub)}
-              className="h-8 shrink-0 rounded-lg border border-emerald-100 bg-white/95 px-2.5 text-xs font-medium text-slate-800 hover:border-cyan-400 hover:text-white whitespace-nowrap"
+              className="h-8 shrink-0 rounded-lg border border-emerald-100 bg-white/95 px-2.5 text-xs font-medium text-slate-800 hover:border-emerald-400 hover:text-emerald-700 whitespace-nowrap"
             >
               {hub.label}
             </button>
@@ -1419,7 +1419,7 @@ export const LiveWorldMap: React.FC<LiveWorldMapProps> = ({
           <button
             type="button"
             onClick={() => openEngineAtCurrentSpot('streetview')}
-            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 px-2.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/30 whitespace-nowrap"
+            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 px-2.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-500/30 whitespace-nowrap"
           >
             <Eye className="h-3.5 w-3.5" />
             <span>Street View tutaj</span>
