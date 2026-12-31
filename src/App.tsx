@@ -44,6 +44,7 @@ import { LiveTranslatorChat } from './components/LiveTranslatorChat';
 import { MissionsDrawer } from './components/MissionsDrawer';
 import { NetworkTilesDrawer } from './components/NetworkTilesDrawer';
 import { AvatarMarketplaceDrawer } from './components/AvatarMarketplaceDrawer';
+import { MmtPanelDrawer } from './components/MmtPanelDrawer';
 import {
   getPlayerLevel,
   loadProgress,
@@ -104,6 +105,7 @@ export default function App() {
   const [dockOpen, setDockOpen] = useState(true);
   const [networkOpen, setNetworkOpen] = useState(false);
   const [marketplaceOpen, setMarketplaceOpen] = useState(false);
+  const [mmtOpen, setMmtOpen] = useState(false);
   const [searchTileOpen, setSearchTileOpen] = useState(false);
   const [offersTileOpen, setOffersTileOpen] = useState(false);
 
@@ -1306,7 +1308,7 @@ export default function App() {
           {dockOpen && (
             <div className="w-full rounded-2xl border border-slate-700/80 bg-[#0b1424]/94 p-3.5 shadow-2xl sm:p-4">
               {/* Chowane kafelki: wyszukiwarka / oferty / sieć 50 hubów, 150 lokali, 192 stolice */}
-              <div className="mb-3 grid grid-cols-4 gap-2">
+              <div className="mb-3 grid grid-cols-5 gap-2">
                 <button type="button" onClick={() => setSearchTileOpen((v) => !v)}
                   className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/90 px-2 text-xs font-semibold text-white hover:border-cyan-400/70">
                   <Search className="h-4 w-4 text-cyan-400" /><span>Wyszukiwarka</span>
@@ -1324,6 +1326,10 @@ export default function App() {
                 <button type="button" onClick={() => setMarketplaceOpen(true)}
                   className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/90 px-2 text-xs font-semibold text-white hover:border-cyan-400/70">
                   <ShoppingBag className="h-4 w-4 text-amber-400" /><span>Marketplace</span>
+                </button>
+                <button type="button" onClick={() => setMmtOpen(true)}
+                  className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-2 text-xs font-bold text-emerald-900 hover:border-emerald-500">
+                  <span>MMT Partner</span>
                 </button>
               </div>
               {/* Row 1: Search bar + Radius slider + Quick People/Szukam button */}
@@ -1524,6 +1530,7 @@ export default function App() {
 
       <NetworkTilesDrawer open={networkOpen} onClose={() => setNetworkOpen(false)} />
       <AvatarMarketplaceDrawer open={marketplaceOpen} onClose={() => setMarketplaceOpen(false)} />
+      <MmtPanelDrawer open={mmtOpen} onClose={() => setMmtOpen(false)} />
 
       {/* Toast Notification */}
       {toast && (
