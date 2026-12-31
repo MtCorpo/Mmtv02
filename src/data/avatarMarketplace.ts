@@ -33,7 +33,14 @@ const style =
 
 export const AVATAR_ITEMS: AvatarItem[] = [
   // Ubrania
-  { id: 'tee-chapter', name: 'Koszulka Chapter Dillo', category: 'ubrania', pricePln: 350, emoji: '👕', accent: 'from-cyan-500/40 to-slate-900', seed: 101, tag: 'Dillo', prompt: `black premium t-shirt with embroidered crocodile crown logo on chest, streetwear, ${style}` },
+  // Koszulki od 250 zł w górę, premium 350 zł; grafika na plecach bez zmian,
+  // z przodu haftowany napis, logo na lewym rękawie, jednakowe metki.
+  { id: 'tee-lifestyle', name: 'Koszulka Lifestyle Dillo', category: 'ubrania', pricePln: 250, emoji: '👕', accent: 'from-slate-500/40 to-slate-900', seed: 121, tag: 'Dillo', graphic: 'logoLifestyle', spec: 'Grafika plecy · haftowany napis przód · logo lewy rękaw · jednakowe metki', prompt: `t-shirt ${style}` },
+  { id: 'tee-gold-head', name: 'Koszulka Gold Head Dillo', category: 'ubrania', pricePln: 280, emoji: '👕', accent: 'from-amber-500/40 to-slate-900', seed: 122, tag: 'Dillo', graphic: 'logoGoldHead', spec: 'Złota głowa krokodyla plecy · haftowany napis przód · logo lewy rękaw · jednakowe metki', prompt: `t-shirt ${style}` },
+  { id: 'tee-neon', name: 'Koszulka Neon Dillo', category: 'ubrania', pricePln: 300, emoji: '👕', accent: 'from-sky-500/40 to-slate-900', seed: 123, tag: 'Dillo', graphic: 'logoNeon', spec: 'Neonowe logo plecy · haftowany napis przód · logo lewy rękaw · jednakowe metki', prompt: `t-shirt ${style}` },
+  { id: 'tee-graffiti', name: 'Koszulka Graffiti Dillo', category: 'ubrania', pricePln: 320, emoji: '👕', accent: 'from-yellow-500/40 to-slate-900', seed: 124, tag: 'Dillo', graphic: 'logoGraffiti', spec: 'Krokodyl graffiti plecy · haftowany napis przód · logo lewy rękaw · jednakowe metki', prompt: `t-shirt ${style}` },
+  { id: 'tee-chapter', name: 'Koszulka Chapter Dillo premium', category: 'ubrania', pricePln: 350, emoji: '👕', accent: 'from-cyan-500/40 to-slate-900', seed: 101, tag: 'Premium', graphic: 'logoCrownBanner', spec: 'Premium haft · grafika plecy bez zmian · haftowany napis przód · logo lewy rękaw · jednakowe metki', prompt: `black premium t-shirt with embroidered crocodile crown logo on chest, streetwear, ${style}` },
+  { id: 'tee-chrome', name: 'Koszulka Chrome Dillo premium', category: 'ubrania', pricePln: 350, emoji: '👕', accent: 'from-slate-300/40 to-slate-900', seed: 125, tag: 'Premium', graphic: 'logoChrome', spec: 'Premium · chromowany krokodyl plecy · haftowany napis przód · logo lewy rękaw · jednakowe metki', prompt: `t-shirt ${style}` },
   // Czapki zwykłe bejsbolówki 170–250 zł: różne loga, różny krokodyl i napis Dillo,
   // małe logo z przodu i z tyłu w kolorze czapki, jednakowe metki.
   { id: 'cap-lifestyle', name: 'Bejsbolówka Lifestyle', category: 'ubrania', pricePln: 170, emoji: '🧢', accent: 'from-slate-500/40 to-slate-900', seed: 111, tag: 'Dillo', graphic: 'logoLifestyle', capColor: '#1f2937', spec: 'Logo okrągłe Lifestyle · małe logo przód/tył w kolorze czapki · metka Dillocrocodillo', prompt: `baseball cap ${style}` },
